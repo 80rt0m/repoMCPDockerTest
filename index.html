@@ -54,7 +54,7 @@
                     data-i18n="nav.vision">Vision</a>
                 <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90" href="#gallery"
                     data-i18n="nav.gallery">Gallery</a>
-                <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90" href="#transformation"
+                <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90" href="#examples"
                     data-i18n="nav.transformation">Transformation</a>
                 <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90" href="#integrity"
                     data-i18n="nav.integrity">Integrity</a>
@@ -76,7 +76,7 @@
                 <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90 py-2"
                     href="#gallery">Gallery</a>
                 <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90 py-2"
-                    href="#transformation">Transformation</a>
+                    href="#examples">Transformation</a>
                 <a class="hover:text-terracotta transition-colors text-sage dark:text-white/90 py-2"
                     href="#integrity">Integrity</a>
                 <a class="bg-terracotta text-white px-6 py-3 rounded shadow-lg shadow-terracotta/20 inline-block"
@@ -87,7 +87,7 @@
         </div>
     </nav>
 
-    <section class="relative overflow-hidden py-12 lg:py-24">
+    <section class="section section-light relative overflow-hidden py-12 lg:py-24" id="examples">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div class="z-10 animate-fade-in-up">
                 <span
@@ -117,31 +117,31 @@
                     </a>
                 </div>
             </div>
-            <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-sage transition-transform duration-500 hover:scale-[1.02]"
-                id="transformation">
-                <div class="absolute inset-0 bg-cover bg-center"
+
+            <div class="ba-container shadow-2xl border-4 border-terracotta transition-transform duration-500 hover:scale-[1.02]"
+                id="ba-container">
+                <!-- Labels -->
+                <div class="ba-label ba-label-before" data-i18n="hero.slider.before">Original</div>
+                <div class="ba-label ba-label-after" data-i18n="hero.slider.after">Enhanced</div>
+
+                <!-- Background Image (After - Enhanced) -->
+                <div class="ba-background"
                     style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtVBfFf1Ut6_iZClTEqZTristauP6n_5uN72uVOB0jFZBJzEAifr4R-67LdmGFohVb5a5_vzfjAcWcROGj1Myl_kH8R5JT_Uxj44XShKd6tehYZxM2rzTjgcOyi8Z2wEwWhsf003lPaxDAMwvh9zY1kx1kOKi2-KlK9jk982V6HeQP-7V3UH0Rb4-J7hsz5gqDlIZp011W07GTUQiFAHRO5sRaZQzUd-GnnAif7DPCbyM3_8w-hsVlY_oHElMgLV2FSStQrhyLBlA');">
-                    <div
-                        class="absolute bottom-6 right-6 bg-white/90 px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-terracotta shadow-md">
-                        Flavor Lens Active</div>
                 </div>
-                <div class="absolute inset-0 bg-cover bg-center w-1/2 overflow-hidden border-r-4 border-terracotta z-20 transition-all duration-300 ease-out"
-                    id="slider-handle"
-                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUi45CBKoab_wXf8DgKQ8mUutl2Cgwwfrb5qLZ8WYcKwaTzqn51wBLicMf_1upYSgSz9dPPHEp-YhHdFLvD1ujpW9vNMyqdrOfwCAGw7nGfhB32Zdr9r4_r7129O9is83naFeR9SH18SXPIPFOuW36Wbyj8goA5CX0hpekk5z-l0L4NfifYJW3GZLQ8q0WEwMkaIdFK32hihlfQo1feI3dUc9FPrtx2CnIwXZdRI_jXAqUMi44Z4fBFUmhoPOo9fWtM04z_mzymJ0'); width: 50%;">
+
+                <!-- Foreground Image (Before - Original) -->
+                <div id="ba-foreground" class="ba-foreground">
                     <div
-                        class="absolute bottom-6 left-6 bg-black/60 px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-white whitespace-nowrap backdrop-blur-sm">
-                        Standard Mobile</div>
-                </div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none"
-                    style="left: 50%;" id="slider-button">
-                    <div
-                        class="w-12 h-12 rounded-full bg-terracotta text-white flex items-center justify-center shadow-lg border-4 border-background-light cursor-ew-resize pointer-events-auto">
-                        <span class="material-icons">unfold_more</span>
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUi45CBKoab_wXf8DgKQ8mUutl2Cgwwfrb5qLZ8WYcKwaTzqn51wBLicMf_1upYSgSz9dPPHEp-YhHdFLvD1ujpW9vNMyqdrOfwCAGw7nGfhB32Zdr9r4_r7129O9is83naFeR9SH18SXPIPFOuW36Wbyj8goA5CX0hpekk5z-l0L4NfifYJW3GZLQ8q0WEwMkaIdFK32hihlfQo1feI3dUc9FPrtx2CnIwXZdRI_jXAqUMi44Z4fBFUmhoPOo9fWtM04z_mzymJ0'); filter: brightness(0.7) contrast(0.8);">
                     </div>
                 </div>
+
+                <!-- Slider Handle -->
+                <div id="ba-slider" class="ba-slider"></div>
             </div>
         </div>
     </section>
+
 
     <section class="bg-sage py-10 border-y border-white/5">
         <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-8 lg:gap-24 opacity-90">

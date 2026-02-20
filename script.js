@@ -23,9 +23,9 @@ if (loadMoreBtn) {
 }
 
 // Image Comparison Slider
-const slider = document.getElementById('transformation');
-const handle = document.getElementById('slider-handle');
-const button = document.getElementById('slider-button');
+const slider = document.getElementById('ba-container');
+const handle = document.getElementById('ba-foreground');
+const button = document.getElementById('ba-slider');
 let isDown = false;
 
 if (slider && handle && button) {
@@ -81,6 +81,10 @@ const translations = {
             cta: {
                 enhance: "Enhance Your Menu",
                 showcase: "View Showcase"
+            },
+            slider: {
+                before: "Original",
+                after: "Enhanced"
             }
         },
         features: {
@@ -179,6 +183,10 @@ const translations = {
             cta: {
                 enhance: "Speisekarte aufwerten",
                 showcase: "Galerie ansehen"
+            },
+            slider: {
+                before: "Original",
+                after: "Optimiert"
             }
         },
         features: {
