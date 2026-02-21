@@ -12,7 +12,22 @@ function handleContactSubmit() {
     const name = document.getElementById('contact-name').value;
     const restaurant = document.getElementById('contact-restaurant').value;
     const email = document.getElementById('contact-email').value;
+    const age = parseInt(document.getElementById('contact-age').value);
+    const location = document.getElementById('contact-location').value;
     const message = document.getElementById('contact-message').value;
+
+    const t_form = translations[currentLang].contact.form;
+
+    // Validation
+    if (age < 21) {
+        alert(t_form.errorAge);
+        return false;
+    }
+
+    if (location !== 'Germany') {
+        alert(t_form.errorLocation);
+        return false;
+    }
 
     const styles = document.querySelector('input[name="contact-style"]:checked');
     const selectedStyle = styles ? styles.nextElementSibling.textContent.trim() : 'Not Specified';
@@ -23,6 +38,8 @@ function handleContactSubmit() {
     bodyText += `${t.bodyName}: ${name}\n`;
     if (restaurant) bodyText += `${t.bodyRestaurant}: ${restaurant}\n`;
     bodyText += `${t.bodyEmail}: ${email}\n`;
+    bodyText += `${t.bodyAge}: ${age}\n`;
+    bodyText += `${t.bodyLocation}: ${location}\n`;
     bodyText += `${t.bodyStyle}: ${selectedStyle}\n`;
     bodyText += `\n${t.bodyAction}\n`;
     bodyText += `\n${t.bodyMessage}:\n${message}\n\n`;
@@ -269,6 +286,10 @@ const translations = {
                 restaurantPlaceholder: "E.g., Mario's Pizza",
                 email: "Email",
                 emailPlaceholder: "you@restaurant.com",
+                age: "Age",
+                agePlaceholder: "Enter age",
+                location: "Location",
+                locationPlaceholder: "Select country",
                 message: "Message",
                 messagePlaceholder: "How can we help?",
                 style: {
@@ -280,7 +301,9 @@ const translations = {
                     plain: "Plain"
                 },
                 submit: "Send Request",
-                alert: "Request sent! We will contact you soon."
+                alert: "Request sent! We will contact you soon.",
+                errorAge: "The request is denied as the minimum age is 21.",
+                errorLocation: "The request is denied as only people who live in Germany can get accepted."
             }
         },
         footer: {
@@ -384,6 +407,8 @@ const translations = {
             bodyName: "Name",
             bodyRestaurant: "Restaurant",
             bodyEmail: "Email",
+            bodyAge: "Age",
+            bodyLocation: "Location",
             bodyStyle: "Desired Style",
             bodyAction: "[ACTION REQUIRED]: Please attach your food photos or current menu to this email! This helps us provide an accurate quote.",
             bodyMessage: "Message",
@@ -588,6 +613,10 @@ const translations = {
                 restaurantPlaceholder: "z.B. Mario's Pizza",
                 email: "E-Mail",
                 emailPlaceholder: "ihre@restaurant.com",
+                age: "Alter",
+                agePlaceholder: "Alter eingeben",
+                location: "Standort",
+                locationPlaceholder: "Land auswählen",
                 message: "Nachricht",
                 messagePlaceholder: "Wie können wir helfen?",
                 style: {
@@ -599,7 +628,9 @@ const translations = {
                     plain: "Schlicht (Plain)"
                 },
                 submit: "Anfrage Senden",
-                alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren."
+                alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren.",
+                errorAge: "Die Anfrage wird abgelehnt, da das Mindestalter 21 Jahre beträgt.",
+                errorLocation: "Die Anfrage wird abgelehnt, da nur Personen mit Wohnsitz in Deutschland akzeptiert werden."
             }
         },
         footer: {
@@ -702,6 +733,8 @@ const translations = {
             bodyName: "Name",
             bodyRestaurant: "Restaurant",
             bodyEmail: "E-Mail",
+            bodyAge: "Alter",
+            bodyLocation: "Standort",
             bodyStyle: "Gewünschter Stil",
             bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihre Food-Fotos oder Ihr aktuelles Menü an diese E-Mail an! Dies hilft uns, ein genaues Angebot zu erstellen.",
             bodyMessage: "Nachricht",
