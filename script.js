@@ -17,12 +17,17 @@ function handleContactSubmit() {
     const styles = document.querySelector('input[name="contact-style"]:checked');
     const selectedStyle = styles ? styles.nextElementSibling.textContent.trim() : 'Not Specified';
 
+    const upload = document.getElementById('contact-upload').files[0];
+    const fileName = upload ? upload.name : 'None';
+
     const subject = `${translations[currentLang].mailto.subject} - ${name}`;
     let bodyText = `New Inquiry from Flavor Lens Website\n\n`;
     bodyText += `Name: ${name}\n`;
     if (restaurant) bodyText += `Restaurant: ${restaurant}\n`;
     bodyText += `Email: ${email}\n`;
     bodyText += `Desired Style: ${selectedStyle}\n`;
+    bodyText += `Sample Image: ${fileName}\n`;
+    if (upload) bodyText += `(Note: Please remember to manually attach "${fileName}" to this email.)\n`;
     bodyText += `\nMessage:\n${message}\n\n`;
     bodyText += `--- Sent via Flavor Lens Contact Form ---`;
 
@@ -39,52 +44,38 @@ function handleContactSubmit() {
     return false;
 }
 
-// Load More Gallery Items
-const loadMoreBtn = document.getElementById('load-more-btn');
-const hiddenItems = document.querySelectorAll('.gallery-item.hidden');
-
-if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', () => {
-        hiddenItems.forEach(item => {
-            item.classList.remove('hidden');
-            item.classList.add('animate-fade-in-up'); // Add animation for smooth reveal
-        });
-        loadMoreBtn.style.display = 'none'; // Hide button after loading
-    });
-}
-
 // Image Comparison Slider
-const slider = document.getElementById('ba-container');
-const handle = document.getElementById('ba-foreground');
-const button = document.getElementById('ba-slider');
+document.querySelectorAll('.ba-container').forEach(slider => {
+    const handle = slider.querySelector('.ba-foreground');
+    const button = slider.querySelector('.ba-slider');
 
-if (slider && handle && button) {
-    const moveSlider = (x) => {
-        const sliderRect = slider.getBoundingClientRect();
-        let position = ((x - sliderRect.left) / sliderRect.width) * 100;
+    if (handle && button) {
+        const moveSlider = (x) => {
+            const sliderRect = slider.getBoundingClientRect();
+            let position = ((x - sliderRect.left) / sliderRect.width) * 100;
 
-        if (position < 0) position = 0;
-        if (position > 100) position = 100;
+            if (position < 0) position = 0;
+            if (position > 100) position = 100;
 
-        handle.style.width = `${position}%`;
-        button.style.left = `${position}%`;
-    };
+            handle.style.width = `${position}%`;
+            button.style.left = `${position}%`;
+        };
 
-    slider.addEventListener('mousemove', (e) => {
-        moveSlider(e.clientX);
-    });
+        slider.addEventListener('mousemove', (e) => {
+            moveSlider(e.clientX);
+        });
 
-    slider.addEventListener('touchmove', (e) => {
-        // Prevent default scrolling when sliding on mobile
-        e.preventDefault();
-        moveSlider(e.touches[0].clientX);
-    }, { passive: false });
+        slider.addEventListener('touchmove', (e) => {
+            // Prevent default scrolling when sliding on mobile
+            e.preventDefault();
+            moveSlider(e.touches[0].clientX);
+        }, { passive: false });
 
-    // Allow click/tap to jump
-    slider.addEventListener('click', (e) => {
-        moveSlider(e.clientX);
-    });
-}
+        slider.addEventListener('click', (e) => {
+            moveSlider(e.clientX);
+        });
+    }
+});
 
 // Internationalization (i18n)
 const translations = {
@@ -138,7 +129,7 @@ const translations = {
         gallery: {
             tag: "Visual Excellence",
             title: "Culinary Gallery",
-            description: "Experience the precision of Flavor Lens across every dish. Our AI preserves artisanal textures while enhancing natural vibrance.",
+            description: "Flavor Lens doesn't just make food look 'better'—it makes it look right. By understanding the unique spectral signatures of fresh produce, our software preserves the natural beauty of your harvest.",
             loadMore: "Load More",
             items: {
                 item1: {
@@ -297,7 +288,12 @@ const translations = {
                     plain: "Plain"
                 },
                 submit: "Send Request",
-                alert: "Request sent! We will contact you soon."
+                alert: "Request sent! We will contact you soon.",
+                upload: {
+                    label: "Upload a Sample Image (Optional)",
+                    button: "Choose File",
+                    noFile: "No file chosen"
+                }
             }
         },
         footer: {
@@ -378,7 +374,7 @@ const translations = {
         gallery: {
             tag: "Visuelle Exzellenz",
             title: "Kulinarische Galerie",
-            description: "Erleben Sie die Präzision von Flavor Lens bei jedem Gericht. Unsere KI bewahrt handwerkliche Texturen und verstärkt die natürliche Lebendigkeit.",
+            description: "Flavor Lens macht Essen nicht nur 'besser' – es macht es richtig. Durch das Verständnis der einzigartigen spektralen Signaturen frischer Produkte bewahrt unsere Software die natürliche Schönheit Ihrer Ernte.",
             loadMore: "Mehr laden",
             items: {
                 item1: {
@@ -537,7 +533,12 @@ const translations = {
                     plain: "Schlicht (Plain)"
                 },
                 submit: "Anfrage Senden",
-                alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren."
+                alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren.",
+                upload: {
+                    label: "Beispielbild hochladen (Optional)",
+                    button: "Datei auswählen",
+                    noFile: "Keine Datei ausgewählt"
+                }
             }
         },
         footer: {
