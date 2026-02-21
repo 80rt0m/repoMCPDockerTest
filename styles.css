@@ -157,6 +157,32 @@
     left: 24px;
 }
 
+.ba-label-after {
+    right: 24px;
+}
+
+/* Small Sliders (Gallery) */
+.ba-container-sm .ba-label {
+    top: 16px;
+    padding: 4px 10px;
+    font-size: 9px;
+    backdrop-filter: blur(4px);
+}
+
+.ba-container-sm .ba-label-before {
+    left: 16px;
+}
+
+.ba-container-sm .ba-label-after {
+    right: 16px;
+}
+
+.ba-container-sm .ba-slider::after {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+}
+
 .logo-responsive {
     transition: all 0.3s ease;
 }
