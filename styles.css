@@ -194,3 +194,83 @@
 .group:hover .logo-responsive {
     transform: scale(1.05);
 }
+
+/* Modal Content Styling */
+#modal-body h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+}
+
+.dark #modal-body h3 {
+    color: white;
+}
+
+#modal-body h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--sage);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.dark #modal-body h4 {
+    color: white;
+}
+
+#modal-body p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+#modal-body p:last-child {
+    margin-bottom: 0;
+}
+
+#modal-body b,
+#modal-body strong {
+    color: var(--terracotta);
+    font-weight: 600;
+}
+
+#legal-modal.flex {
+    display: flex;
+}
+
+#legal-modal.hidden {
+    display: none;
+}
+
+/* Cookie Banner Styling */
+@media (prefers-reduced-motion: reduce) {
+
+    #cookie-banner,
+    #legal-modal,
+    #legal-modal div {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+#cookie-banner .bg-white {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.dark #cookie-banner .bg-white {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+#cookie-banner button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#accept-cookies:hover {
+    box-shadow: 0 4px 15px rgba(160, 82, 45, 0.3);
+}
+
+.dark #cookie-banner {
+    border-color: rgba(60, 74, 62, 0.2);
+}

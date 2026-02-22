@@ -746,6 +746,224 @@
                                     placeholder="you@restaurant.com"
                                     data-i18n-placeholder="contact.form.emailPlaceholder" required />
                             </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label
+                                        class="block text-sm font-bold uppercase tracking-widest text-sage/80 dark:text-white/80 mb-2"
+                                        data-i18n="contact.form.age">Age</label>
+                                    <input type="number" id="contact-age"
+                                        class="w-full bg-background-light dark:bg-sage/10 border-sage/20 dark:border-sage/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-terracotta focus:border-transparent transition-all text-sage dark:text-white outline-none"
+                                        placeholder="Enter age" data-i18n-placeholder="contact.form.agePlaceholder"
+                                        required />
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-sm font-bold uppercase tracking-widest text-sage/80 dark:text-white/80 mb-2"
+                                        data-i18n="contact.form.location">Location</label>
+                                    <select id="contact-location"
+                                        class="w-full bg-background-light dark:bg-sage/10 border-sage/20 dark:border-sage/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-terracotta focus:border-transparent transition-all text-sage dark:text-white outline-none appearance-none"
+                                        style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23606c38%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 0.6em auto;"
+                                        required>
+                                        <option value="" disabled selected data-i18n="contact.form.locationPlaceholder">
+                                            Select country</option>
+                                        <option value="Afghanistan">Afghanistan</option>
+                                        <option value="Albania">Albania</option>
+                                        <option value="Algeria">Algeria</option>
+                                        <option value="Andorra">Andorra</option>
+                                        <option value="Angola">Angola</option>
+                                        <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+                                        <option value="Argentina">Argentina</option>
+                                        <option value="Armenia">Armenia</option>
+                                        <option value="Australia">Australia</option>
+                                        <option value="Austria">Austria</option>
+                                        <option value="Azerbaijan">Azerbaijan</option>
+                                        <option value="Bahamas">Bahamas</option>
+                                        <option value="Bahrain">Bahrain</option>
+                                        <option value="Bangladesh">Bangladesh</option>
+                                        <option value="Barbados">Barbados</option>
+                                        <option value="Belarus">Belarus</option>
+                                        <option value="Belgium">Belgium</option>
+                                        <option value="Belize">Belize</option>
+                                        <option value="Benin">Benin</option>
+                                        <option value="Bhutan">Bhutan</option>
+                                        <option value="Bolivia">Bolivia</option>
+                                        <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+                                        <option value="Botswana">Botswana</option>
+                                        <option value="Brazil">Brazil</option>
+                                        <option value="Brunei">Brunei</option>
+                                        <option value="Bulgaria">Bulgaria</option>
+                                        <option value="Burkina Faso">Burkina Faso</option>
+                                        <option value="Burundi">Burundi</option>
+                                        <option value="Cabo Verde">Cabo Verde</option>
+                                        <option value="Cambodia">Cambodia</option>
+                                        <option value="Cameroon">Cameroon</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Central African Republic">Central African Republic</option>
+                                        <option value="Chad">Chad</option>
+                                        <option value="Chile">Chile</option>
+                                        <option value="China">China</option>
+                                        <option value="Colombia">Colombia</option>
+                                        <option value="Comoros">Comoros</option>
+                                        <option value="Congo">Congo</option>
+                                        <option value="Costa Rica">Costa Rica</option>
+                                        <option value="Croatia">Croatia</option>
+                                        <option value="Cuba">Cuba</option>
+                                        <option value="Cyprus">Cyprus</option>
+                                        <option value="Czechia">Czechia</option>
+                                        <option value="Denmark">Denmark</option>
+                                        <option value="Djibouti">Djibouti</option>
+                                        <option value="Dominica">Dominica</option>
+                                        <option value="Dominican Republic">Dominican Republic</option>
+                                        <option value="Ecuador">Ecuador</option>
+                                        <option value="Egypt">Egypt</option>
+                                        <option value="El Salvador">El Salvador</option>
+                                        <option value="Equatorial Guinea">Equatorial Guinea</option>
+                                        <option value="Eritrea">Eritrea</option>
+                                        <option value="Estonia">Estonia</option>
+                                        <option value="Eswatini">Eswatini</option>
+                                        <option value="Ethiopia">Ethiopia</option>
+                                        <option value="Fiji">Fiji</option>
+                                        <option value="Finland">Finland</option>
+                                        <option value="France">France</option>
+                                        <option value="Gabon">Gabon</option>
+                                        <option value="Gambia">Gambia</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="Ghana">Ghana</option>
+                                        <option value="Greece">Greece</option>
+                                        <option value="Grenada">Grenada</option>
+                                        <option value="Guatemala">Guatemala</option>
+                                        <option value="Guinea">Guinea</option>
+                                        <option value="Guinea-Bissau">Guinea-Bissau</option>
+                                        <option value="Guyana">Guyana</option>
+                                        <option value="Haiti">Haiti</option>
+                                        <option value="Honduras">Honduras</option>
+                                        <option value="Hungary">Hungary</option>
+                                        <option value="Iceland">Iceland</option>
+                                        <option value="India">India</option>
+                                        <option value="Indonesia">Indonesia</option>
+                                        <option value="Iran">Iran</option>
+                                        <option value="Iraq">Iraq</option>
+                                        <option value="Ireland">Ireland</option>
+                                        <option value="Israel">Israel</option>
+                                        <option value="Italy">Italy</option>
+                                        <option value="Jamaica">Jamaica</option>
+                                        <option value="Japan">Japan</option>
+                                        <option value="Jordan">Jordan</option>
+                                        <option value="Kazakhstan">Kazakhstan</option>
+                                        <option value="Kenya">Kenya</option>
+                                        <option value="Kiribati">Kiribati</option>
+                                        <option value="Korea, North">Korea, North</option>
+                                        <option value="Korea, South">Korea, South</option>
+                                        <option value="Kosovo">Kosovo</option>
+                                        <option value="Kuwait">Kuwait</option>
+                                        <option value="Kyrgyzstan">Kyrgyzstan</option>
+                                        <option value="Laos">Laos</option>
+                                        <option value="Latvia">Latvia</option>
+                                        <option value="Lebanon">Lebanon</option>
+                                        <option value="Lesotho">Lesotho</option>
+                                        <option value="Liberia">Liberia</option>
+                                        <option value="Libya">Libya</option>
+                                        <option value="Liechtenstein">Liechtenstein</option>
+                                        <option value="Lithuania">Lithuania</option>
+                                        <option value="Luxembourg">Luxembourg</option>
+                                        <option value="Madagascar">Madagascar</option>
+                                        <option value="Malawi">Malawi</option>
+                                        <option value="Malaysia">Malaysia</option>
+                                        <option value="Maldives">Maldives</option>
+                                        <option value="Mali">Mali</option>
+                                        <option value="Malta">Malta</option>
+                                        <option value="Marshall Islands">Marshall Islands</option>
+                                        <option value="Mauritania">Mauritania</option>
+                                        <option value="Mauritius">Mauritius</option>
+                                        <option value="Mexico">Mexico</option>
+                                        <option value="Micronesia">Micronesia</option>
+                                        <option value="Moldova">Moldova</option>
+                                        <option value="Monaco">Monaco</option>
+                                        <option value="Mongolia">Mongolia</option>
+                                        <option value="Montenegro">Montenegro</option>
+                                        <option value="Morocco">Morocco</option>
+                                        <option value="Mozambique">Mozambique</option>
+                                        <option value="Myanmar">Myanmar</option>
+                                        <option value="Namibia">Namibia</option>
+                                        <option value="Nauru">Nauru</option>
+                                        <option value="Nepal">Nepal</option>
+                                        <option value="Netherlands">Netherlands</option>
+                                        <option value="New Zealand">New Zealand</option>
+                                        <option value="Nicaragua">Nicaragua</option>
+                                        <option value="Niger">Niger</option>
+                                        <option value="Nigeria">Nigeria</option>
+                                        <option value="North Macedonia">North Macedonia</option>
+                                        <option value="Norway">Norway</option>
+                                        <option value="Oman">Oman</option>
+                                        <option value="Pakistan">Pakistan</option>
+                                        <option value="Palau">Palau</option>
+                                        <option value="Panama">Panama</option>
+                                        <option value="Papua New Guinea">Papua New Guinea</option>
+                                        <option value="Paraguay">Paraguay</option>
+                                        <option value="Peru">Peru</option>
+                                        <option value="Philippines">Philippines</option>
+                                        <option value="Poland">Poland</option>
+                                        <option value="Portugal">Portugal</option>
+                                        <option value="Qatar">Qatar</option>
+                                        <option value="Romania">Romania</option>
+                                        <option value="Russia">Russia</option>
+                                        <option value="Rwanda">Rwanda</option>
+                                        <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+                                        <option value="Saint Lucia">Saint Lucia</option>
+                                        <option value="Saint Vincent and the Grenadines">Saint Vincent and the
+                                            Grenadines</option>
+                                        <option value="Samoa">Samoa</option>
+                                        <option value="San Marino">San Marino</option>
+                                        <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+                                        <option value="Saudi Arabia">Saudi Arabia</option>
+                                        <option value="Senegal">Senegal</option>
+                                        <option value="Serbia">Serbia</option>
+                                        <option value="Seychelles">Seychelles</option>
+                                        <option value="Sierra Leone">Sierra Leone</option>
+                                        <option value="Singapore">Singapore</option>
+                                        <option value="Slovakia">Slovakia</option>
+                                        <option value="Slovenia">Slovenia</option>
+                                        <option value="Solomon Islands">Solomon Islands</option>
+                                        <option value="Somalia">Somalia</option>
+                                        <option value="South Africa">South Africa</option>
+                                        <option value="South Sudan">South Sudan</option>
+                                        <option value="Spain">Spain</option>
+                                        <option value="Sri Lanka">Sri Lanka</option>
+                                        <option value="Sudan">Sudan</option>
+                                        <option value="Suriname">Suriname</option>
+                                        <option value="Sweden">Sweden</option>
+                                        <option value="Switzerland">Switzerland</option>
+                                        <option value="Syria">Syria</option>
+                                        <option value="Taiwan">Taiwan</option>
+                                        <option value="Tajikistan">Tajikistan</option>
+                                        <option value="Tanzania">Tanzania</option>
+                                        <option value="Thailand">Thailand</option>
+                                        <option value="Timor-Leste">Timor-Leste</option>
+                                        <option value="Togo">Togo</option>
+                                        <option value="Tonga">Tonga</option>
+                                        <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                                        <option value="Tunisia">Tunisia</option>
+                                        <option value="Turkey">Turkey</option>
+                                        <option value="Turkmenistan">Turkmenistan</option>
+                                        <option value="Tuvalu">Tuvalu</option>
+                                        <option value="Uganda">Uganda</option>
+                                        <option value="Ukraine">Ukraine</option>
+                                        <option value="United Arab Emirates">United Arab Emirates</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="United States">United States</option>
+                                        <option value="Uruguay">Uruguay</option>
+                                        <option value="Uzbekistan">Uzbekistan</option>
+                                        <option value="Vanuatu">Vanuatu</option>
+                                        <option value="Vatican City">Vatican City</option>
+                                        <option value="Venezuela">Venezuela</option>
+                                        <option value="Vietnam">Vietnam</option>
+                                        <option value="Yemen">Yemen</option>
+                                        <option value="Zambia">Zambia</option>
+                                        <option value="Zimbabwe">Zimbabwe</option>
+                                    </select>
+                                </div>
+                            </div>
                             <div>
                                 <label
                                     class="block text-sm font-bold uppercase tracking-widest text-sage/80 dark:text-white/80 mb-4"
@@ -797,25 +1015,7 @@
                                     rows="4" placeholder="How can we help?"
                                     data-i18n-placeholder="contact.form.messagePlaceholder" required></textarea>
                             </div>
-                            <div>
-                                <label
-                                    class="block text-sm font-bold uppercase tracking-widest text-sage/80 dark:text-white/80 mb-2"
-                                    data-i18n="contact.form.upload.label">Upload a Sample Image (Optional)</label>
-                                <div class="relative">
-                                    <input type="file" id="contact-upload" class="hidden" accept="image/*"
-                                        onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : translations[currentLang].contact.form.upload.noFile" />
-                                    <div onclick="document.getElementById('contact-upload').click()"
-                                        class="w-full border-2 border-dashed border-sage/20 dark:border-sage/20 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer hover:border-terracotta/50 transition-all bg-background-light dark:bg-sage/5 group">
-                                        <span
-                                            class="material-icons text-sage/40 group-hover:text-terracotta transition-colors mb-2">cloud_upload</span>
-                                        <span id="file-name" class="text-sm text-sage/60 dark:text-white/50"
-                                            data-i18n="contact.form.upload.noFile">No file chosen</span>
-                                    </div>
-                                    <p class="text-[10px] text-sage/40 dark:text-white/30 mt-2 italic text-center">
-                                        Note: Please manually attach the file in your mail client after clicking send.
-                                    </p>
-                                </div>
-                            </div>
+
                             <button
                                 class="w-full bg-terracotta hover:bg-[#8B4513] text-white font-bold py-4 px-8 rounded-lg shadow-xl shadow-terracotta/20 transition-all transform hover:-translate-y-1 uppercase tracking-widest text-sm flex justify-center items-center">
                                 <span data-i18n="contact.form.submit">Send Request</span>
@@ -829,87 +1029,141 @@
     </section>
 
     <footer class="bg-background-light dark:bg-background-dark border-t border-sage/10 py-20 px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
-            <div class="col-span-1 md:col-span-1">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <!-- Brand Section -->
+            <div class="flex-1">
                 <div class="flex items-center space-x-3 mb-6">
                     <img src="Bilder/00.%20FlavorLens%20Logo/Logo_Camera_only.svg" class="h-8 w-auto logo-responsive"
                         alt="Flavor Lens Logo">
                     <span class="font-heading font-extrabold text-xl tracking-tighter text-terracotta uppercase">Flavor
                         Lens</span>
                 </div>
-                <p class="text-sm text-sage/70 dark:text-white/60 leading-relaxed mb-8" data-i18n="footer.tagline">
+                <p class="text-sm text-sage/70 dark:text-white/60 leading-relaxed max-w-sm mb-8"
+                    data-i18n="footer.tagline">
                     Grown with Integrity. Captured with Precision. The future of organic culinary storytelling.
                 </p>
                 <div class="flex space-x-4">
                     <a class="w-10 h-10 rounded-full border border-sage/20 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-all text-sage/70 dark:text-white/60"
-                        href="#">
-                        <span class="material-icons text-sm">public</span>
-                    </a>
-                    <a class="w-10 h-10 rounded-full border border-sage/20 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-all text-sage/70 dark:text-white/60"
-                        href="#">
-                        <span class="material-icons text-sm">photo_camera</span>
-                    </a>
-                    <a class="w-10 h-10 rounded-full border border-sage/20 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-all text-sage/70 dark:text-white/60"
-                        href="#">
+                        href="mailto:info.flavorlens@gmail.com">
                         <span class="material-icons text-sm">email</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full border border-sage/20 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-all text-sage/70 dark:text-white/60"
+                        href="https://www.instagram.com/flavor.lens" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
                     </a>
                 </div>
             </div>
-            <div>
-                <h4 class="font-heading font-bold uppercase text-xs tracking-widest mb-6 text-sage dark:text-white"
-                    data-i18n="footer.solutions">
-                    Solutions</h4>
-                <ul class="space-y-4 text-sm text-sage/70 dark:text-white/60">
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.solutionsList.restaurants">Restaurants</a></li>
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.solutionsList.farms">Organic Farms</a></li>
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.solutionsList.api">Food Tech API</a></li>
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.solutionsList.sdk">Mobile SDK</a></li>
-                </ul>
+
+            <!-- Company Section -->
+            <div class="flex-1 flex flex-col md:items-center">
+                <div class="text-left w-fit">
+                    <h4 class="font-heading font-bold uppercase text-xs tracking-widest mb-6 text-sage dark:text-white"
+                        data-i18n="footer.company">
+                        Company</h4>
+                    <ul class="space-y-4 text-sm text-sage/70 dark:text-white/60">
+                        <li><a class="hover:text-terracotta transition-colors" href="#vision-section"
+                                data-i18n="footer.companyList.vision">Our Vision</a></li>
+                        <li><button class="hover:text-terracotta transition-colors text-left" id="imprint-btn"
+                                data-i18n="footer.companyList.imprint">Imprint</button></li>
+                        <li><button class="hover:text-terracotta transition-colors text-left" id="privacy-btn-footer"
+                                data-i18n="footer.companyList.privacy">Privacy Policy</button></li>
+                        <li><a class="hover:text-terracotta transition-colors" href="#contact"
+                                data-i18n="footer.companyList.contact">Contact</a></li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <h4 class="font-heading font-bold uppercase text-xs tracking-widest mb-6 text-sage dark:text-white"
-                    data-i18n="footer.company">
-                    Company</h4>
-                <ul class="space-y-4 text-sm text-sage/70 dark:text-white/60">
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.companyList.mission">Our Mission</a></li>
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.companyList.report">Integrity Report</a></li>
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.companyList.careers">Careers</a></li>
-                    <li><a class="hover:text-terracotta transition-colors" href="#"
-                            data-i18n="footer.companyList.contact">Contact</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="font-heading font-bold uppercase text-xs tracking-widest mb-6 text-sage dark:text-white"
-                    data-i18n="footer.newsletter">
-                    Newsletter</h4>
-                <p class="text-xs text-sage/70 dark:text-white/60 mb-4 italic" data-i18n="footer.newsletterDesc">
-                    Insights on fresh aesthetics.</p>
-                <div class="flex">
-                    <input
-                        class="bg-white dark:bg-sage/10 border-sage/10 rounded-l-lg w-full py-2 px-4 focus:ring-1 focus:ring-terracotta focus:border-terracotta dark:text-white"
-                        placeholder="Your email" type="email" data-i18n-placeholder="footer.newsletterPlaceholder" />
-                    <button class="bg-sage text-white px-4 rounded-r-lg hover:bg-terracotta transition-colors">
-                        <span class="material-icons text-sm">send</span>
-                    </button>
+
+            <!-- Newsletter Section -->
+            <div class="flex-1 flex flex-col md:items-end">
+                <div class="w-full max-w-xs text-left">
+                    <h4 class="font-heading font-bold uppercase text-xs tracking-widest mb-6 text-sage dark:text-white"
+                        data-i18n="footer.newsletter">
+                        Newsletter</h4>
+                    <p class="text-xs text-sage/70 dark:text-white/60 mb-4 italic" data-i18n="footer.newsletterDesc">
+                        Coming soon</p>
+                    <div class="flex">
+                        <input id="newsletter-email"
+                            class="bg-white dark:bg-sage/10 border-sage/10 rounded-l-lg w-full py-2 px-4 focus:ring-1 focus:ring-terracotta focus:border-terracotta dark:text-white"
+                            placeholder="Your email" type="email"
+                            data-i18n-placeholder="footer.newsletterPlaceholder" />
+                        <button id="newsletter-btn"
+                            class="bg-sage text-white px-4 rounded-r-lg hover:bg-terracotta transition-colors">
+                            <span class="material-icons text-sm">send</span>
+                        </button>
+                    </div>
+                    <p id="newsletter-status"
+                        class="text-xs text-terracotta mt-4 font-bold opacity-0 transition-opacity duration-300"></p>
                 </div>
             </div>
         </div>
         <div
-            class="max-w-7xl mx-auto mt-20 pt-8 border-t border-sage/5 flex flex-col md:row justify-between items-center text-[10px] uppercase tracking-widest text-sage/40 dark:text-white/40">
-            <p data-i18n="footer.rights">© 2024 Flavor Lens. All rights reserved.</p>
-            <div class="flex space-x-6 mt-4 md:mt-0">
-                <a class="hover:text-sage transition-colors" href="#" data-i18n="footer.privacy">Privacy Policy</a>
-                <a class="hover:text-sage transition-colors" href="#" data-i18n="footer.terms">Terms of Service</a>
-            </div>
+            class="max-w-5xl mx-auto mt-4 pt-4 border-t border-sage/5 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-sage/40 dark:text-white/40">
+            <p data-i18n="footer.rights">© 2026 Flavor Lens. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Legal Modal -->
+    <div id="legal-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-all duration-300 opacity-0">
+        <div
+            class="bg-background-light dark:bg-background-dark w-full max-w-2xl rounded-2xl shadow-2xl border border-sage/10 overflow-hidden transform transition-all duration-300 scale-95 flex flex-col max-h-[90vh]">
+            <div class="p-6 border-b border-sage/10 flex justify-between items-center bg-sage/5 dark:bg-white/5">
+                <h3 id="modal-title"
+                    class="font-heading font-bold text-xl lg:text-2xl text-sage dark:text-white uppercase tracking-wider">
+                </h3>
+                <button id="close-modal"
+                    class="w-10 h-10 rounded-full hover:bg-terracotta/10 text-sage dark:text-white transition-colors flex items-center justify-center">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div id="modal-body"
+                class="p-8 overflow-y-auto text-sage/80 dark:text-white/70 leading-relaxed font-display text-sm lg:text-base prose dark:prose-invert max-w-none">
+                <!-- Content will be injected here -->
+            </div>
+            <div class="p-6 border-t border-sage/10 bg-sage/5 dark:bg-white/5 flex justify-end">
+                <button id="close-modal-footer"
+                    class="bg-terracotta text-white px-8 py-3 rounded-lg font-bold hover:bg-terracotta-hover transition-colors uppercase tracking-widest text-xs lg:text-sm"
+                    data-i18n="modal.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner"
+        class="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:w-[400px] z-[90] hidden transform translate-y-20 opacity-0 transition-all duration-500">
+        <div class="bg-white dark:bg-sage/95 dark:backdrop-blur-md rounded-2xl shadow-2xl border border-sage/10 p-8">
+            <div class="flex flex-col">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-terracotta/10 p-2 rounded-lg shrink-0 flex items-center justify-center">
+                        <span class="material-icons text-terracotta text-xl">cookie</span>
+                    </div>
+                    <h4 class="font-heading font-bold text-sage dark:text-white tracking-wide"
+                        data-i18n="cookies.title">Cookie Settings</h4>
+                </div>
+
+                <p class="text-sm text-sage/70 dark:text-white/70 leading-relaxed mb-8" data-i18n="cookies.desc">
+                    We use cookies to enhance your visual experience and analyze our traffic to provide michelin-grade
+                    service.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="accept-cookies"
+                        class="bg-terracotta text-white px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-terracotta-hover transition-all duration-300 flex-1 shadow-lg shadow-terracotta/10">
+                        Accept All
+                    </button>
+                    <button id="decline-cookies"
+                        class="border border-sage/20 dark:border-white/20 text-sage dark:text-white px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-sage/5 dark:hover:bg-white/5 transition-all duration-300 flex-1"
+                        data-i18n="cookies.decline">
+                        Necessary Only
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 
