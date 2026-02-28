@@ -101,6 +101,7 @@ const translations = {
             },
             description: "The high-end lens for organic integrity. Elevate your culinary storytelling with technology that honors the natural textures and colors of every harvest.",
             cta: {
+                pricing: "View Pricing",
                 enhance: "Enhance Your Menu",
                 showcase: "View Showcase"
             },
@@ -529,6 +530,7 @@ const translations = {
             },
             description: "Das High-End-Objektiv für organische Integrität. Erhöhen Sie Ihr kulinarisches Storytelling mit Technologie, die die natürlichen Texturen und Farben jeder Ernte würdigt.",
             cta: {
+                pricing: "Preise ansehen",
                 enhance: "Speisekarte aufwerten",
                 showcase: "Galerie ansehen"
             },
