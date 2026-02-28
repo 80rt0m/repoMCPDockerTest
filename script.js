@@ -8,46 +8,43 @@ mobileMenuBtn.addEventListener('click', () => {
     mobileMenuBtn.textContent = icon === 'menu' ? 'close' : 'menu';
 });
 
+function handleFreeUploadSubmit() {
+    const email = document.getElementById('free-email').value;
+    const ambiance = document.getElementById('free-ambiance').value;
+
+    const t = translations[currentLang].mailtoFree;
+    const subject = `${t.subject} - ${email}`;
+    let bodyText = `${t.bodyHeader}\n\n`;
+    bodyText += `${t.bodyEmail}: ${email}\n`;
+    bodyText += `${t.bodyAmbiance}: ${ambiance}\n\n`;
+    bodyText += `${t.bodyAction}\n`;
+
+    const mailtoUrl = `mailto:info.flavorlens@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    window.location.href = mailtoUrl;
+
+    return false;
+}
+
 function handleContactSubmit() {
     const name = document.getElementById('contact-name').value;
     const restaurant = document.getElementById('contact-restaurant').value;
     const email = document.getElementById('contact-email').value;
-    const age = parseInt(document.getElementById('contact-age').value);
-    const location = document.getElementById('contact-location').value;
+    const pkg = document.getElementById('contact-package').value;
+    const billing = document.getElementById('contact-billing').value;
     const message = document.getElementById('contact-message').value;
 
-    const t_form = translations[currentLang].contact.form;
-
-    // Validation
-    if (age < 21) {
-        alert(t_form.errorAge);
-        return false;
-    }
-
-    if (location !== 'Germany') {
-        alert(t_form.errorLocation);
-        return false;
-    }
-
-    const styles = document.querySelector('input[name="contact-style"]:checked');
-    const selectedStyle = styles ? styles.nextElementSibling.textContent.trim() : 'Not Specified';
-
-    const t = translations[currentLang].mailto;
+    const t = translations[currentLang].mailtoContact;
     const subject = `${t.subject} - ${name}`;
     let bodyText = `${t.bodyHeader}\n\n`;
     bodyText += `${t.bodyName}: ${name}\n`;
     if (restaurant) bodyText += `${t.bodyRestaurant}: ${restaurant}\n`;
     bodyText += `${t.bodyEmail}: ${email}\n`;
-    bodyText += `${t.bodyAge}: ${age}\n`;
-    bodyText += `${t.bodyLocation}: ${location}\n`;
-    bodyText += `${t.bodyStyle}: ${selectedStyle}\n`;
-    bodyText += `\n${t.bodyAction}\n`;
-    bodyText += `\n${t.bodyMessage}:\n${message}\n\n`;
+    bodyText += `${t.bodyPackage}: ${pkg}\n`;
+    if (billing) bodyText += `${t.bodyBilling}:\n${billing}\n\n`;
+    bodyText += `${t.bodyBriefing}:\n${message}\n\n`;
     bodyText += `${t.bodyFooter}`;
 
     const mailtoUrl = `mailto:info.flavorlens@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-
-    // Open mail client
     window.location.href = mailtoUrl;
 
     return false;
@@ -271,39 +268,58 @@ const translations = {
                 a: "Yes. You get full rights to the final images to use on Wolt, Uber Eats, Lieferando, your website, and social media."
             }
         },
+        divider: {
+            or: "or — for real projects"
+        },
+        freeUpload: {
+            tag: "100% Free",
+            title: "Chef's Greeting — Test for Free",
+            slogan: "No account needed. Results in 24h via email.",
+            form: {
+                email: "Email Address",
+                emailPlaceholder: "you@email.com",
+                ambiance: "Ambiance Choice",
+                ambiancePlaceholder: "Select ambiance ...",
+                rustic: "🪵 Rustic",
+                modern: "⬛ Modern",
+                light: "☀️ Light",
+                submit: "Request Free Image"
+            },
+            trust: {
+                privacy: "Your data is secure",
+                speed: "Results in 24h",
+                noCard: "No credit card"
+            }
+        },
         contact: {
-            tag: "Get Started",
+            tag: "Business Inquiry",
             title: "Ready for Better Results?",
-            desc: "Get a free consultation and see how we can transform your visual presence.",
+            desc: "Select your package, leave your details — we'll get back to you within 24h.",
             info: {
-                title: "Request a Photo Upgrade",
-                desc: "Leave us your details and a bit about your restaurant, and we'll reach out within 24 hours to discuss options."
+                title: "Start Project Inquiry",
+                desc: "Leave your info and we'll create a tailored offer within 24 hours.",
+                packagesLabel: "Available Packages",
+                p1: "Digital Tasting — 45,- €",
+                p2: "Menu Upgrade — 150,- €",
+                p3: "Flavor Flatrate — Custom"
             },
             form: {
                 name: "Name",
                 namePlaceholder: "Your name",
-                restaurant: "Restaurant Name (Optional)",
-                restaurantPlaceholder: "E.g., Mario's Pizza",
+                restaurant: "Restaurant / Company",
+                restaurantPlaceholder: "E.g., Mario's Pizza Inc.",
                 email: "Email",
-                emailPlaceholder: "you@restaurant.com",
-                age: "Age",
-                agePlaceholder: "Enter age",
-                location: "Location",
-                locationPlaceholder: "Select country",
-                message: "Message",
-                messagePlaceholder: "How can we help?",
-                style: {
-                    label: "Desired Style (Optional)",
-                    luxury: "Luxury",
-                    fastfood: "Fast Food",
-                    authentic: "Authentic",
-                    own: "My Own Restaurant",
-                    plain: "Plain"
-                },
-                submit: "Send Request",
-                alert: "Request sent! We will contact you soon.",
-                errorAge: "The request is denied as the minimum age is 21.",
-                errorLocation: "The request is denied as only people who live in Germany can get accepted."
+                emailPlaceholder: "you@company.com",
+                package: "Package Selection",
+                packagePlaceholder: "Select package ...",
+                pkg1: "Digital Tasting (45,- €)",
+                pkg2: "Menu Upgrade (150,- €)",
+                pkg3: "Flavor Flatrate (Custom)",
+                billing: "Billing Details",
+                billingPlaceholder: "Company name, address, VAT ID (optional)",
+                briefing: "Project Briefing",
+                briefingPlaceholder: "What is the goal of the assignment?",
+                submit: "Send Inquiry"
             }
         },
         footer: {
@@ -401,18 +417,100 @@ const translations = {
                 `
             }
         },
-        mailto: {
-            subject: "Contact request - Trial version for image enhancement",
-            bodyHeader: "New Inquiry from Flavor Lens Website",
-            bodyName: "Name",
-            bodyRestaurant: "Restaurant",
+        mailtoFree: {
+            subject: "Free Trial Request - Flavor Lens",
+            bodyHeader: "New Free Test Request",
             bodyEmail: "Email",
-            bodyAge: "Age",
-            bodyLocation: "Location",
-            bodyStyle: "Desired Style",
-            bodyAction: "[ACTION REQUIRED]: Please attach your food photos or current menu to this email! This helps us provide an accurate quote.",
-            bodyMessage: "Message",
-            bodyFooter: "--- Sent via Flavor Lens Contact Form ---"
+            bodyAmbiance: "Chosen Ambiance",
+            bodyAction: "[ACTION REQUIRED]: Please attach your food photo to this email so we can enhance it!"
+        },
+        mailtoContact: {
+            subject: "Business Inquiry - Flavor Lens",
+            bodyHeader: "New Project Inquiry",
+            bodyName: "Name",
+            bodyRestaurant: "Company",
+            bodyEmail: "Email",
+            bodyPackage: "Package",
+            bodyBilling: "Billing Details",
+            bodyBriefing: "Project Briefing",
+            bodyFooter: "--- Sent via Flavor Lens Business Form ---"
+        },
+        pricing: {
+            tag: "Pricing",
+            title: "Professional Results Without the Photographer's Fee.",
+            benefitsTitle: "The Advantages in Detail",
+            benefits: {
+                travel: {
+                    title: "No Travel & Expenses",
+                    desc: "You pay only for the image, not the photographer's fuel."
+                },
+                setup: {
+                    title: "No Set-up & Chaos",
+                    desc: "Your kitchen continues as normal, no moving tables."
+                },
+                styling: {
+                    title: "No Expensive Food Styling",
+                    desc: "Our AI handles the enhancement of texture and shine."
+                },
+                licensing: {
+                    title: "No Hidden Licensing Fees",
+                    desc: "Unlimited use for social media, web & print – for life."
+                },
+                speed: {
+                    title: "No 72h Wait Time",
+                    desc: "Results often available overnight."
+                },
+                booking: {
+                    title: "No Minimum Booking",
+                    desc: "Start with a single image instead of paying expensive daily rates."
+                }
+            },
+            packages: {
+                starter: {
+                    name: "Chef's Greeting",
+                    tagline: "100% Free",
+                    focus: "Convince yourself without obligation. We enhance one photo of your choice in one of our 3 standard ambiance settings.",
+                    feature1: "1 professional enhancement",
+                    feature2: "Limited ambiance setting",
+                    feature3: "Ideal for testing the quality",
+                    feature4: "No credit card required",
+                    price: "Free",
+                    cta: "Try for free now"
+                },
+                appetizer: {
+                    name: "Digital Tasting",
+                    tagline: "The Perfect Start",
+                    focus: "Ideal to instantly elevate your 3 most important bestsellers (e.g. on Deliveroo or Wolt).",
+                    feature1: "3 high-end enhancements",
+                    feature2: "Incl. digital food styling",
+                    feature3: "Delivery within 24 hours",
+                    price: "45,- €",
+                    cta: "Start now"
+                },
+                main: {
+                    name: "Menu Upgrade",
+                    tagline: "Our Recommendation",
+                    focus: "The all-in-one package for your entire assortment or new seasonal menu. A professional look for every dish.",
+                    feature1: "12 pro images (only approx. 12 € per shot!)",
+                    feature2: "You save over 500 € vs. traditional shootings.",
+                    feature3: "Exclusive \"Signature Look\" for your brand",
+                    feature4: "Your chosen ambiance setting",
+                    feature5: "Digital food styling",
+                    feature6: "Unlimited usage rights",
+                    price: "150,- €",
+                    cta: "Most Popular"
+                },
+                buffet: {
+                    name: "Flavor Flatrate",
+                    tagline: "For Pros & Authors",
+                    focus: "You deliver the content, we deliver the magic. Perfect for cookbooks, franchise chains or daily social media presence.",
+                    feature1: "30+ images per month",
+                    feature2: "Consistent aesthetics for your entire book/brand",
+                    feature3: "Personal support & priority check",
+                    price: "Individual",
+                    cta: "Request Project"
+                }
+            }
         }
     },
     de: {
@@ -598,78 +696,179 @@ const translations = {
                 a: "Ja. Sie erhalten die vollen Nutzungsrechte an den finalen Bildern für Plattformen wie Wolt, Uber Eats, Lieferando, Ihre Website und Social Media."
             }
         },
+        divider: {
+            or: "oder — für echte Projekte"
+        },
+        freeUpload: {
+            tag: "100% Kostenlos",
+            title: "Gruß aus der Küche — Gratis testen",
+            slogan: "Kein Account nötig. Ergebnis in 24h per Mail.",
+            form: {
+                email: "E-Mail-Adresse",
+                emailPlaceholder: "deine@email.de",
+                ambiance: "Ambiente-Wahl",
+                ambiancePlaceholder: "Ambiente wählen …",
+                rustic: "🪵 Rustikal",
+                modern: "⬛ Modern",
+                light: "☀️ Hell",
+                submit: "Kostenloses Bild anfordern"
+            },
+            trust: {
+                privacy: "Deine Daten sind sicher",
+                speed: "Ergebnis in 24h",
+                noCard: "Keine Kreditkarte"
+            }
+        },
         contact: {
-            tag: "Loslegen",
+            tag: "Business-Anfrage",
             title: "Bereit für bessere Ergebnisse?",
-            desc: "Fordern Sie eine kostenlose Beratung an und sehen Sie, wie wir Ihre visuelle Präsenz transformieren können.",
+            desc: "Wähle dein Paket, hinterlasse deine Details — wir melden uns innerhalb von 24h.",
             info: {
-                title: "Ein Foto-Upgrade anfragen",
-                desc: "Hinterlassen Sie uns Ihre Kontaktdaten und ein paar Infos zu Ihrem Restaurant. Wir melden uns innerhalb von 24 Stunden, um die Optionen zu besprechen."
+                title: "Projekt-Anfrage starten",
+                desc: "Hinterlasse deine Infos und wir erstellen dir innerhalb von 24h ein maßgeschneidertes Angebot.",
+                packagesLabel: "Verfügbare Pakete",
+                p1: "Digitales Tasting — 45,- €",
+                p2: "Menu-Upgrade — 150,- €",
+                p3: "Flavor Flatrate — Individuell"
             },
             form: {
                 name: "Name",
-                namePlaceholder: "Ihr Name",
-                restaurant: "Restaurantname (Optional)",
-                restaurantPlaceholder: "z.B. Mario's Pizza",
+                namePlaceholder: "Dein Name",
+                restaurant: "Restaurant / Firma",
+                restaurantPlaceholder: "z.B. Mario's Pizza GmbH",
                 email: "E-Mail",
-                emailPlaceholder: "ihre@restaurant.com",
-                age: "Alter",
-                agePlaceholder: "Alter eingeben",
-                location: "Standort",
-                locationPlaceholder: "Land auswählen",
-                message: "Nachricht",
-                messagePlaceholder: "Wie können wir helfen?",
-                style: {
-                    label: "Gewünschter Stil (Optional)",
-                    luxury: "Luxury",
-                    fastfood: "Fast Food",
-                    authentic: "Authentisch",
-                    own: "Eigenes Restaurant",
-                    plain: "Schlicht (Plain)"
-                },
-                submit: "Anfrage Senden",
-                alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren.",
-                errorAge: "Die Anfrage wird abgelehnt, da das Mindestalter 21 Jahre beträgt.",
-                errorLocation: "Die Anfrage wird abgelehnt, da nur Personen mit Wohnsitz in Deutschland akzeptiert werden."
+                emailPlaceholder: "you@firma.de",
+                package: "Paketauswahl",
+                packagePlaceholder: "Paket wählen …",
+                pkg1: "Digitales Tasting (45,- €)",
+                pkg2: "Menu-Upgrade (150,- €)",
+                pkg3: "Flavor Flatrate (Individuell)",
+                billing: "Rechnungsdetails",
+                billingPlaceholder: "Firmenname, Adresse, USt-ID (optional)",
+                briefing: "Projektbriefing",
+                briefingPlaceholder: "Was ist das Ziel des Auftrags?",
+                submit: "Anfrage senden"
             }
         },
-        footer: {
-            tagline: "Mit Integrität angebaut. Mit Präzision eingefangen. Die Zukunft des organischen kulinarischen Storytellings.",
-            solutions: "Lösungen",
-            solutionsList: {
-                restaurants: "Restaurants",
-                farms: "Bio-Bauernhöfe",
-                api: "Food Tech API",
-                sdk: "Mobile SDK"
+        pricing: {
+            tag: "Preise",
+            title: "Professionelle Ergebnisse ohne Fotografen-Honorar.",
+            benefitsTitle: "Die Vorteile im Detail",
+            benefits: {
+                travel: {
+                    title: "Keine Anfahrt & Reisekosten",
+                    desc: "Du zahlst nur das Bild, nicht den Sprit des Fotografen."
+                },
+                setup: {
+                    title: "Kein Set-Aufbau & Chaos",
+                    desc: "Deine Küche arbeitet normal weiter, kein Umräumen der Tische."
+                },
+                styling: {
+                    title: "Kein teures Food-Styling",
+                    desc: "Unsere KI übernimmt die Veredelung von Textur und Glanz."
+                },
+                licensing: {
+                    title: "Keine versteckten Lizenzgebühren",
+                    desc: "Unbegrenzte Nutzung für Social Media, Web & Print – lebenslang."
+                },
+                speed: {
+                    title: "Keine 72h Wartezeit",
+                    desc: "Ergebnisse oft schon über Nacht verfügbar."
+                },
+                booking: {
+                    title: "Keine Mindestbuchung",
+                    desc: "Starte mit einem einzigen Bild, statt teure Tagessätze zu zahlen."
+                }
             },
-            company: "Unternehmen",
-            companyList: {
-                vision: "Unsere Vision",
-                imprint: "Impressum",
-                privacy: "Datenschutzerklärung",
-                contact: "Kontakt"
-            },
-            newsletter: "Newsletter",
-            newsletterDesc: "Demnächst verfügbar",
-            newsletterPlaceholder: "Ihre E-Mail",
-            newsletterUnavailable: "Unser Newsletter-Service ist noch nicht verfügbar. Bitte schauen Sie später wieder vorbei!",
-            rights: "© 2026 Flavor Lens. Alle Rechte vorbehalten.",
+            packages: {
+                starter: {
+                    name: "Gruß aus der Küche",
+                    tagline: "100% Kostenlos",
+                    focus: "Überzeuge dich unverbindlich von unserer Qualität. Wir veredeln ein Foto deiner Wahl in einem unserer 3 Standard-Ambiente-Settings.",
+                    feature1: "1 Profi-Veredelung",
+                    feature2: "Limitiertes Ambiente-Setting",
+                    feature3: "Ideal zum Testen der Qualität",
+                    feature4: "Keine Kreditkarte erforderlich",
+                    price: "Kostenlos",
+                    cta: "Jetzt kostenlos testen"
+                },
+                appetizer: {
+                    name: "Digitales Tasting",
+                    tagline: "Der perfekte Start",
+                    focus: "Ideal, um deine 3 wichtigsten Bestseller (z.B. auf Lieferando oder Wolt) sofort aufzuwerten.",
+                    feature1: "3 High-End Veredelungen",
+                    feature3: "Express-Lieferung (24 Stunden)",
+                    feature4: "Ihr gewähltes Ambiente-Setting",
+                    feature5: "Unbegrenzte Nutzungsrechte",
+                    price: "45,- €",
+                    cta: "Direkt durchstarten"
+                },
+                main: {
+                    name: "Menu-Upgrade",
+                    tagline: "Unsere Empfehlung",
+                    focus: "Das Rundum-Sorglos-Paket für dein gesamtes Sortiment oder die neue Saisonkarte. Professioneller Look für jedes Gericht.",
+                    feature1: "12 Profi-Bilder (nur ca. 12 € pro Motiv!)",
+                    feature2: "Du sparst über 500 € gegenüber klassischen Shootings.",
+                    feature3: "Exklusiver \"Signature Look\" für deine Marke",
+                    feature4: "Ihr gewähltes Ambiente-Setting",
+                    feature5: "Digitales Food-Styling",
+                    feature6: "Unbegrenzte Nutzungsrechte",
+                    price: "150,- €",
+                    cta: "Meistgewählt"
+                },
+                buffet: {
+                    name: "Flavor Flatrate",
+                    tagline: "Für Profis, Autoren & Content Creators",
+                    focus: "Du lieferst den Content, wir liefern die Magie. Perfekt für Kochbücher, Franchise-Ketten oder tägliche Social Media Präsenz.",
+                    feature1: "30+ Bilder pro Monat",
+                    feature2: "Einheitliche Ästhetik für dein gesamtes Buch/Brand",
+                    feature3: "Social Media Formate inkl.",
+                    feature4: "Digitales Food-Styling",
+                    feature5: "Priorisierter Support",
+                    price: "Individuell",
+                    cta: "Projekt anfragen"
+                }
+            }
+        }
+    },
+    footer: {
+
+        tagline: "Mit Integrität angebaut. Mit Präzision eingefangen. Die Zukunft des organischen kulinarischen Storytellings.",
+        solutions: "Lösungen",
+        solutionsList: {
+            restaurants: "Restaurants",
+            farms: "Bio-Bauernhöfe",
+            api: "Food Tech API",
+            sdk: "Mobile SDK"
+        },
+        company: "Unternehmen",
+        companyList: {
+            vision: "Unsere Vision",
+            imprint: "Impressum",
             privacy: "Datenschutzerklärung",
-            terms: "Nutzungsbedingungen"
+            contact: "Kontakt"
         },
-        cookies: {
-            title: "Cookie-Einstellungen",
-            desc: "Wir verwenden Cookies, um Ihr visuelles Erlebnis zu verbessern und unseren Datenverkehr für michelin-grade Service zu analysieren.",
-            accept: "Alle Akzeptieren",
-            decline: "Nur Notwendige"
-        },
-        modal: {
-            close: "Schließen"
-        },
-        legal: {
-            privacy: {
-                title: "Datenschutzerklärung",
-                content: `
+        newsletter: "Newsletter",
+        newsletterDesc: "Demnächst verfügbar",
+        newsletterPlaceholder: "Ihre E-Mail",
+        newsletterUnavailable: "Unser Newsletter-Service ist noch nicht verfügbar. Bitte schauen Sie später wieder vorbei!",
+        rights: "© 2026 Flavor Lens. Alle Rechte vorbehalten.",
+        privacy: "Datenschutzerklärung",
+        terms: "Nutzungsbedingungen"
+    },
+    cookies: {
+        title: "Cookie-Einstellungen",
+        desc: "Wir verwenden Cookies, um Ihr visuelles Erlebnis zu verbessern und unseren Datenverkehr für michelin-grade Service zu analysieren.",
+        accept: "Alle Akzeptieren",
+        decline: "Nur Notwendige"
+    },
+    modal: {
+        close: "Schließen"
+    },
+    legal: {
+        privacy: {
+            title: "Datenschutzerklärung",
+            content: `
                 <h3>1. Verantwortlicher</h3>
                 <p>Verantwortlich für die Datenverarbeitung auf dieser Website:</p>
                 <p><b>Flavor Lens</b><br>[Vor- und Nachname / Firma]<br>[Adresse]<br>[PLZ, Ort]<br>Deutschland</p>
@@ -701,14 +900,14 @@ const translations = {
                 <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an geänderte rechtliche oder technische Anforderungen anzupassen.</p>
                 <p><b>Stand: Februar 2026</b></p>
                 `
-            },
-            terms: {
-                title: "Nutzungsbedingungen",
-                content: `<h3>Nutzungsbedingungen</h3><p>Willkommen bei Flavor Lens. Durch die Nutzung unserer Dienste erklären Sie sich mit den folgenden Bedingungen einverstanden.</p><h4>1. Leistungsumfang</h4><p>Flavor Lens bietet KI-gestützte Bildoptimierungsdienste für die kulinarische Fotografie an. Wir bieten keine generative Bilderzeugung aus Text an; unsere Arbeit basiert auf Ihrer authentischen Fotografie.</p><h4>2. Geistiges Eigentum</h4><p>Sie behalten alle Rechte an Ihrer Originalfotografie. Flavor Lens behält die Rechte an den verwendeten spezifischen KI-Optimierungsalgorithmen.</p><h4>3. Haftung</h4><p>Wir streben nach Perfektion, haften jedoch nicht für Unterschiede in der Wahrnehmung oder für geschäftliche Ergebnisse, die sich aus der Verwendung optimierter Bilder ergeben.</p>`
-            },
-            imprint: {
-                title: "Impressum",
-                content: `
+        },
+        terms: {
+            title: "Nutzungsbedingungen",
+            content: `<h3>Nutzungsbedingungen</h3><p>Willkommen bei Flavor Lens. Durch die Nutzung unserer Dienste erklären Sie sich mit den folgenden Bedingungen einverstanden.</p><h4>1. Leistungsumfang</h4><p>Flavor Lens bietet KI-gestützte Bildoptimierungsdienste für die kulinarische Fotografie an. Wir bieten keine generative Bilderzeugung aus Text an; unsere Arbeit basiert auf Ihrer authentischen Fotografie.</p><h4>2. Geistiges Eigentum</h4><p>Sie behalten alle Rechte an Ihrer Originalfotografie. Flavor Lens behält die Rechte an den verwendeten spezifischen KI-Optimierungsalgorithmen.</p><h4>3. Haftung</h4><p>Wir streben nach Perfektion, haften jedoch nicht für Unterschiede in der Wahrnehmung oder für geschäftliche Ergebnisse, die sich aus der Verwendung optimierter Bilder ergeben.</p>`
+        },
+        imprint: {
+            title: "Impressum",
+            content: `
                 <h3>Angaben gemäß § 5 TMG</h3>
                 <p><b>Flavor Lens</b><br>[Rechtsform, z. B. Einzelunternehmen / UG (haftungsbeschränkt) / GmbH]</p>
                 <p><b>Vertreten durch:</b><br>[Vor- und Nachname des Inhabers oder Geschäftsführers]</p>
@@ -725,23 +924,28 @@ const translations = {
                 <hr class="my-6 border-sage/10">
                 <p><b>Verbraucherstreitbeilegung</b><br>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
                 `
-            }
-        },
-        mailto: {
-            subject: "Kontaktanfrage - Testversion zur Bildverbesserung",
-            bodyHeader: "Neue Anfrage von der Flavor Lens Website",
-            bodyName: "Name",
-            bodyRestaurant: "Restaurant",
-            bodyEmail: "E-Mail",
-            bodyAge: "Alter",
-            bodyLocation: "Standort",
-            bodyStyle: "Gewünschter Stil",
-            bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihre Food-Fotos oder Ihr aktuelles Menü an diese E-Mail an! Dies hilft uns, ein genaues Angebot zu erstellen.",
-            bodyMessage: "Nachricht",
-            bodyFooter: "--- Gesendet über das Flavor Lens Kontaktformular ---"
         }
+    },
+    mailtoFree: {
+        subject: "Kostenlose Testanfrage - Flavor Lens",
+        bodyHeader: "Neue Anfrage für Gratis-Test",
+        bodyEmail: "E-Mail",
+        bodyAmbiance: "Gewähltes Ambiente",
+        bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihr Food-Foto an diese E-Mail an, damit wir es veredeln können!"
+    },
+    mailtoContact: {
+        subject: "Business-Anfrage - Flavor Lens",
+        bodyHeader: "Neue Projektanfrage",
+        bodyName: "Name",
+        bodyRestaurant: "Firma",
+        bodyEmail: "E-Mail",
+        bodyPackage: "Paket",
+        bodyBilling: "Rechnungsdetails",
+        bodyBriefing: "Projektbriefing",
+        bodyFooter: "--- Gesendet über das Flavor Lens Business Formular ---"
     }
-};
+}
+    ;
 
 let currentLang = localStorage.getItem('lang') || 'en';
 
