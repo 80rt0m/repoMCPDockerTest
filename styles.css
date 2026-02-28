@@ -274,3 +274,14 @@
 .dark #cookie-banner {
     border-color: rgba(60, 74, 62, 0.2);
 }
+
+/* Fix dropdown option visibility for themes */
+select option {
+    background-color: var(--background-light);
+    color: var(--sage);
+}
+
+.dark select option {
+    background-color: var(--background-dark);
+    color: var(--background-light);
+}
