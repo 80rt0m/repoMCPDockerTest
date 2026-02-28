@@ -283,7 +283,7 @@ const translations = {
                 ambiancePlaceholder: "Select ambiance ...",
                 rustic: "🪵 Rustic",
                 modern: "⬛ Modern",
-                light: "☀️ Light",
+                fastfood: "🍔 Fastfood",
                 submit: "Request Free Image"
             },
             trust: {
@@ -712,7 +712,7 @@ const translations = {
                 ambiancePlaceholder: "Ambiente wählen …",
                 rustic: "🪵 Rustikal",
                 modern: "⬛ Modern",
-                light: "☀️ Hell",
+                fastfood: "🍔 Fastfood",
                 submit: "Kostenloses Bild anfordern"
             },
             trust: {
