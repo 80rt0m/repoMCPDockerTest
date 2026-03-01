@@ -285,3 +285,28 @@ select option {
     background-color: var(--background-dark);
     color: var(--background-light);
 }
+
+/* Badge Styling */
+.badge-container {
+    height: 90px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+.badge-circle {
+    width: 5rem !important;
+    height: 5rem !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    aspect-ratio: 1 / 1 !important;
+}

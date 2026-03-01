@@ -61,8 +61,16 @@
                 <a class="bg-terracotta text-white px-6 py-2 rounded transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-terracotta/20"
                     href="#pricing" data-i18n="nav.cta">Get Started</a>
                 <button id="lang-toggle-desktop"
-                    class="hover:text-terracotta transition-colors text-sage dark:text-white/90 font-medium uppercase tracking-widest ml-4 flex items-center">DE<span
-                        class="ml-1 text-lg">🇩🇪</span></button>
+                    class="hover:text-terracotta transition-colors text-sage dark:text-white/90 font-medium uppercase tracking-widest ml-4 flex items-center">
+                    <span id="lang-text-desktop">DE</span>
+                    <span id="lang-flag-desktop" class="ml-2 flex items-center">
+                        <svg class="h-4 w-6 rounded-sm shadow-sm" viewBox="0 0 5 3">
+                            <rect width="5" height="3" y="0" fill="#000" />
+                            <rect width="5" height="2" y="1" fill="#D00" />
+                            <rect width="5" height="1" y="2" fill="#FFCE00" />
+                        </svg>
+                    </span>
+                </button>
                 <button id="theme-toggle-desktop"
                     class="material-icons hover:text-terracotta transition-colors text-sage dark:text-white/90 text-2xl ml-4">light_mode</button>
             </div>
@@ -84,8 +92,16 @@
                 <a class="bg-terracotta text-white px-6 py-3 rounded shadow-lg shadow-terracotta/20 inline-block"
                     href="#pricing" data-i18n="nav.cta">Get Started</a>
                 <button id="lang-toggle-mobile"
-                    class="hover:text-terracotta transition-colors text-sage dark:text-white/90 py-2 flex items-center justify-center">DE<span
-                        class="ml-1 text-lg">🇩🇪</span></button>
+                    class="hover:text-terracotta transition-colors text-sage dark:text-white/90 py-2 flex items-center justify-center">
+                    <span id="lang-text-mobile">DE</span>
+                    <span id="lang-flag-mobile" class="ml-2 flex items-center">
+                        <svg class="h-4 w-6 rounded-sm shadow-sm" viewBox="0 0 5 3">
+                            <rect width="5" height="3" y="0" fill="#000" />
+                            <rect width="5" height="2" y="1" fill="#D00" />
+                            <rect width="5" height="1" y="2" fill="#FFCE00" />
+                        </svg>
+                    </span>
+                </button>
                 <button id="theme-toggle-mobile"
                     class="material-icons hover:text-terracotta transition-colors text-sage dark:text-white/90 text-2xl py-2 flex items-center justify-center hidden">light_mode</button>
             </div>
@@ -361,7 +377,7 @@
                         <div class="ba-label ba-label-before" data-i18n="hero.slider.before">Original</div>
                         <div class="ba-label ba-label-after" data-i18n="hero.slider.after">Enhanced</div>
                         <div class="ba-background"
-                            style="background-image: url('Bilder/05. Sushi/Flux2-Klein-4b-base_00098_.png');"></div>
+                            style="background-image: url('Bilder/05. Sushi/Flux2-Klein-4b-base_00141_.png');"></div>
                         <div class="ba-foreground">
                             <div
                                 style="background-image: url('Bilder/05. Sushi/7783d6ef9218bdcf1f52479ea830f1b3.webp');">
@@ -630,7 +646,7 @@
                     </div>
                     <div>
                         <h4 class="font-heading font-bold text-sage dark:text-white mb-1"
-                            data-i18n="pricing.benefits.speed.title">No 72h Wait Time</h4>
+                            data-i18n="pricing.benefits.speed.title">No Long Wait Time</h4>
                         <p class="text-sage/60 dark:text-white/60 text-sm" data-i18n="pricing.benefits.speed.desc">
                             Results often available overnight.</p>
                     </div>
@@ -651,85 +667,128 @@
 
             <style>
                 .pricing-grid-fixed {
-                    display: flex !important;
-                    flex-direction: column !important;
-                    gap: 1.5rem !important;
+                    display: grid !important;
+                    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+                    gap: 2rem !important;
                     width: 100% !important;
                     align-items: stretch !important;
                 }
 
-                @media (min-width: 900px) {
+                @media (min-width: 768px) {
                     .pricing-grid-fixed {
-                        flex-direction: row !important;
-                        flex-wrap: wrap !important;
-                    }
-
-                    .pricing-card-fixed {
-                        flex: 1 1 calc(50% - 0.75rem) !important;
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
                     }
                 }
 
                 @media (min-width: 1280px) {
-                    .pricing-card-fixed {
-                        flex: 1 1 0 !important;
+                    .pricing-grid-fixed {
+                        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
                     }
                 }
 
-                .pricing-card-fixed {
-                    flex: 1 !important;
-                    min-width: 0 !important;
+                .pricing-card {
+                    height: 100% !important;
+                    display: flex !important;
+                    flex-direction: column !important;
                 }
 
-                .pricing-card-free {
-                    border-style: dashed !important;
+                .card-header {
+                    display: flex !important;
+                    flex-direction: column !important;
+                    align-items: center !important;
+                    text-align: center !important;
+                }
+
+                .tagline-container {
+                    height: 36px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    width: 100% !important;
+                }
+
+                .title-container {
+                    height: 70px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    width: 100% !important;
+                }
+
+                .price-container {
+                    height: 60px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    width: 100% !important;
+                }
+
+                .focus-container {
+                    height: 100px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    width: 100% !important;
                 }
             </style>
             <div class="pricing-grid-fixed pt-16 border-t border-sage/10 w-full">
                 <!-- Package 0: Probierhäppchen (Free) -->
                 <div
-                    class="pricing-card-fixed pricing-card-free group p-8 rounded-3xl bg-white dark:bg-sage/10 border-2 border-terracotta/30 hover:border-terracotta/60 transition-all duration-500 hover:shadow-xl flex flex-col relative overflow-hidden">
-                    <!-- Free badge -->
-                    <div
-                        class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-terracotta/40 via-terracotta to-terracotta/40">
-                    </div>
-                    <div class="mb-6">
-                        <span
-                            class="inline-block px-3 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs font-bold uppercase tracking-widest mb-3"
-                            data-i18n="pricing.packages.starter.tagline">100% Kostenlos</span>
-                        <h3 class="font-heading text-2xl font-bold text-sage dark:text-white mb-3"
-                            data-i18n="pricing.packages.starter.name">Gruß aus der Küche</h3>
-                        <div class="flex items-baseline mb-4">
+                    class="pricing-card-fixed pricing-card group pt-4 px-8 pb-8 rounded-3xl bg-white dark:bg-sage/10 border-4 border-terracotta transition-all duration-500 flex flex-col relative">
+                    <div class="card-header">
+                        <div class="badge-container">
+                            <span
+                                class="inline-block px-4 py-1 bg-terracotta/20 text-terracotta rounded-full text-[10px] font-bold uppercase tracking-widest border border-terracotta/20 shadow-sm"
+                                data-i18n="pricing.packages.starter.badge">100% Gratis</span>
+                        </div>
+                        <div class="tagline-container">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta"
+                                data-i18n="pricing.packages.starter.tagline">Unverbindlich testen</span>
+                        </div>
+                        <div class="title-container">
+                            <h3 class="font-heading text-2xl font-bold text-sage dark:text-white"
+                                data-i18n="pricing.packages.starter.name">Gruß aus der Küche</h3>
+                        </div>
+                        <div class="price-container">
                             <span class="text-4xl font-extrabold text-terracotta"
                                 data-i18n="pricing.packages.starter.price">Kostenlos</span>
                         </div>
-                        <p class="text-sage/70 dark:text-white/60 text-sm mb-6 pb-6 border-b border-sage/10 italic"
-                            data-i18n="pricing.packages.starter.focus">Überzeuge dich unverbindlich von unserer
-                            Qualität.</p>
+                        <div class="focus-container">
+                            <p class="text-sage/70 dark:text-white/60 text-sm italic"
+                                data-i18n="pricing.packages.starter.focus">Überzeuge dich unverbindlich von unserer
+                                Qualität.</p>
+                        </div>
                     </div>
+                    <div class="border-t border-sage/10 my-6"></div>
                     <ul class="space-y-3 mb-10 flex-grow">
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.starter.feature1">1 Profi-Veredelung</span>
+                                data-i18n="pricing.packages.starter.feature1">1x PRO image</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.starter.feature2">Limitiertes Ambiente-Setting</span>
+                                data-i18n="pricing.packages.starter.feature2">Up to 24 hours</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.starter.feature3">Ideal zum Testen der Qualität</span>
+                                data-i18n="pricing.packages.starter.feature3">Limited ambiance setting</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.starter.feature4">Keine Kreditkarte erforderlich</span>
+                                data-i18n="pricing.packages.starter.feature4">Testing potential outcomes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-sage/80 dark:text-white/80 text-sm"
+                                data-i18n="pricing.packages.starter.feature5">No credit card required</span>
                         </li>
                     </ul>
                     <a href="#free-upload"
-                        class="w-full py-4 px-6 rounded-xl border-2 border-dashed border-terracotta/60 text-terracotta hover:bg-terracotta/10 font-bold text-center transition-all duration-300 flex items-center justify-center gap-2"
+                        class="w-full py-4 px-6 rounded-xl border-2 border-dashed border-terracotta/60 text-terracotta hover:bg-terracotta/10 font-bold text-center transition-all duration-300 flex items-center justify-center gap-2 mt-auto"
                         data-i18n="pricing.packages.starter.cta">
                         <span class="material-icons text-lg">card_giftcard</span>
                         Jetzt kostenlos testen
@@ -737,151 +796,237 @@
                 </div>
                 <!-- Package 1: Digitales Tasting -->
                 <div
-                    class="pricing-card-fixed group p-8 rounded-3xl bg-white dark:bg-sage/10 border border-sage/10 hover:border-terracotta/40 transition-all duration-500 hover:shadow-2xl hover:shadow-terracotta/10 flex flex-col relative overflow-hidden">
-                    <div class="mb-6">
-                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta mb-2 block"
-                            data-i18n="pricing.packages.appetizer.tagline">Der perfekte Start</span>
-                        <h3 class="font-heading text-2xl font-bold text-sage dark:text-white mb-3"
-                            data-i18n="pricing.packages.appetizer.name">Digitales Tasting</h3>
-                        <div class="flex items-baseline mb-4">
-                            <span class="text-4xl font-extrabold text-sage dark:text-white"
-                                data-i18n="pricing.packages.appetizer.price">45,- €</span>
+                    class="pricing-card-fixed pricing-card group pt-4 px-8 pb-8 rounded-3xl bg-white dark:bg-sage/10 border border-sage/10 hover:border-terracotta/40 transition-all duration-500 flex flex-col relative">
+                    <div class="card-header">
+                        <div class="badge-container">
+                            <span
+                                class="inline-block px-4 py-1 bg-terracotta text-white rounded-full text-[10px] font-bold uppercase tracking-widest shadow-md"
+                                data-i18n="pricing.packages.appetizer.badge">Bester Start</span>
                         </div>
-                        <p class="text-sage/70 dark:text-white/60 text-sm mb-6 pb-6 border-b border-sage/10 italic"
-                            data-i18n="pricing.packages.appetizer.focus">Ideal, um deine 3 wichtigsten Bestseller sofort
-                            aufzuwerten.</p>
+                        <div class="tagline-container">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta"
+                                data-i18n="pricing.packages.appetizer.tagline">Der perfekte Start</span>
+                        </div>
+                        <div class="title-container">
+                            <h3 class="font-heading text-2xl font-bold text-sage dark:text-white"
+                                data-i18n="pricing.packages.appetizer.name">Digitales Tasting</h3>
+                        </div>
+                        <div class="price-container">
+                            <span class="text-4xl font-extrabold text-sage dark:text-white"
+                                data-i18n="pricing.packages.appetizer.price">49,- €</span>
+                        </div>
+                        <div class="focus-container">
+                            <p class="text-sage/70 dark:text-white/60 text-sm italic"
+                                data-i18n="pricing.packages.appetizer.focus">Ideal, um deine 3 wichtigsten Bestseller
+                                sofort aufzuwerten.</p>
+                        </div>
                     </div>
+                    <div class="border-t border-sage/10 my-6"></div>
                     <ul class="space-y-3 mb-10 flex-grow">
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.appetizer.feature1">3 High-End Veredelungen</span>
+                                data-i18n="pricing.packages.appetizer.feature1">3x PRO images</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.appetizer.feature3">Express-Lieferung (24 Stunden)</span>
+                                data-i18n="pricing.packages.appetizer.feature2">24–48 hours</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.appetizer.feature4">Ihr gewähltes Ambiente-Setting</span>
+                                data-i18n="pricing.packages.appetizer.feature3">Professional ambiance setting</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.appetizer.feature5">Unbegrenzte Nutzungsrechte</span>
+                                data-i18n="pricing.packages.appetizer.feature4">Digital food enhancement</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-sage/80 dark:text-white/80 text-sm"
+                                data-i18n="pricing.packages.appetizer.feature5">Unlimited usage rights</span>
                         </li>
                     </ul>
                     <a href="#contact"
-                        class="w-full py-4 px-6 rounded-xl border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-bold text-center transition-all duration-300"
+                        class="w-full py-4 px-6 rounded-xl border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-bold text-center transition-all duration-300 mt-auto"
                         data-i18n="pricing.packages.appetizer.cta">Direkt durchstarten</a>
                 </div>
 
                 <!-- Package 2: Menu-Upgrade (Featured) -->
                 <div
-                    class="pricing-card-fixed group p-8 rounded-3xl bg-sage text-white border-4 border-terracotta shadow-2xl shadow-terracotta/20 transform md:-translate-y-4 flex flex-col relative overflow-hidden z-10">
-                    <div class="absolute top-0 right-0 bg-terracotta text-white text-[10px] font-bold uppercase tracking-widest py-1 px-4 rounded-bl-xl"
-                        data-i18n="pricing.packages.main.tagline">Unsere Empfehlung</div>
-                    <div class="mb-6">
-                        <span class="text-xs font-bold opacity-70 uppercase tracking-widest mb-2 block"
-                            data-i18n="pricing.packages.main.tagline">Unsere Empfehlung</span>
-                        <h3 class="font-heading text-2xl font-bold mb-3" data-i18n="pricing.packages.main.name">
-                            Menu-Upgrade</h3>
-                        <div class="flex items-baseline mb-4">
-                            <span class="text-5xl font-extrabold" data-i18n="pricing.packages.main.price">150,- €</span>
+                    class="pricing-card-fixed pricing-card group pt-4 px-8 pb-8 rounded-3xl bg-sage text-white border-4 border-terracotta transition-all duration-500 flex flex-col relative z-10">
+                    <div class="card-header">
+                        <div class="badge-container">
+                            <span
+                                class="inline-block px-4 py-1 bg-terracotta text-white rounded-full text-[10px] font-bold uppercase tracking-widest shadow-md border border-white/20"
+                                data-i18n="pricing.packages.main.badge">Top Deal</span>
                         </div>
-                        <p class="opacity-70 text-sm mb-6 pb-6 border-b border-white/10 italic"
-                            data-i18n="pricing.packages.main.focus">Das Rundum-Sorglos-Paket für dein gesamtes
-                            Sortiment.</p>
+                        <div class="tagline-container">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-white/80"
+                                data-i18n="pricing.packages.main.tagline">Unsere Empfehlung</span>
+                        </div>
+                        <div class="title-container">
+                            <h3 class="font-heading text-2xl font-bold" data-i18n="pricing.packages.main.name">
+                                Food-Upgrade</h3>
+                        </div>
+                        <div class="price-container">
+                            <span class="text-5xl font-extrabold" data-i18n="pricing.packages.main.price">199,- €</span>
+                        </div>
+                        <div class="focus-container">
+                            <p class="opacity-70 text-sm italic" data-i18n="pricing.packages.main.focus">Das
+                                Rundum-Sorglos-Paket für dein Sortiment.</p>
+                        </div>
                     </div>
+                    <div class="border-t border-white/10 my-6"></div>
                     <ul class="space-y-3 mb-10 flex-grow">
                         <li class="flex items-center">
-                            <span class="material-icons text-white mr-3 text-lg">check_circle</span>
-                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature1">12
-                                Profi-Bilder (nur ca. 12 € pro Motiv!)</span>
+                            <span class="material-icons text-white mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature1">12x PRO
+                                images</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-white mr-3 text-lg">check_circle</span>
-                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature2">Du sparst
-                                über 500 € gegenüber klassischen Shootings.</span>
+                            <span class="material-icons text-white mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature2">Express
+                                delivery (24 hours)</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-white mr-3 text-lg">check_circle</span>
-                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature3">Exklusiver
-                                "Signature Look" für deine Marke</span>
+                            <span class="material-icons text-white mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature3">Professional
+                                ambiance setting</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-white mr-3 text-lg">check_circle</span>
-                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature4">Ihr gewähltes
-                                Ambiente-Setting</span>
+                            <span class="material-icons text-white mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature4">Digital food
+                                enhancement</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-white mr-3 text-lg">check_circle</span>
-                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature5">Digitales
-                                Food-Styling</span>
+                            <span class="material-icons text-white mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature5">Unlimited
+                                usage rights</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-white mr-3 text-lg">check_circle</span>
-                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature6">Unbegrenzte
-                                Nutzungsrechte</span>
+                            <span class="material-icons text-white mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-white/90 text-sm" data-i18n="pricing.packages.main.feature6">Exclusive
+                                &amp; custom "Signature Look" for your brand</span>
                         </li>
                     </ul>
                     <a href="#contact"
-                        class="w-full py-4 px-6 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-bold text-center shadow-lg transition-all duration-300 transform hover:scale-[1.02]"
+                        class="w-full py-4 px-6 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-bold text-center shadow-lg transition-all duration-300 transform mt-auto"
                         data-i18n="pricing.packages.main.cta">Meistgewählt</a>
                 </div>
 
                 <!-- Package 3: Flavor Flatrate -->
                 <div
-                    class="pricing-card-fixed group p-8 rounded-3xl bg-white dark:bg-sage/10 border border-sage/10 hover:border-terracotta/40 transition-all duration-500 hover:shadow-2xl hover:shadow-terracotta/10 flex flex-col relative overflow-hidden">
-                    <div class="mb-6">
-                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta mb-2 block"
-                            data-i18n="pricing.packages.buffet.tagline">Für Profis, Autoren &amp; Content
-                            Creators</span>
-                        <h3 class="font-heading text-2xl font-bold text-sage dark:text-white mb-3"
-                            data-i18n="pricing.packages.buffet.name">Flavor Flatrate</h3>
-                        <div class="flex items-baseline mb-4">
+                    class="pricing-card-fixed pricing-card group pt-4 px-8 pb-8 rounded-3xl bg-white dark:bg-sage/10 border border-sage/10 hover:border-terracotta/40 transition-all duration-500 flex flex-col relative">
+                    <div class="card-header">
+                        <div class="badge-container">
+                            <span
+                                class="inline-block px-4 py-1 bg-terracotta text-white rounded-full text-[10px] font-bold uppercase tracking-widest shadow-md"
+                                data-i18n="pricing.packages.buffet.badge">Pro Wahl</span>
+                        </div>
+                        <div class="tagline-container">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta"
+                                data-i18n="pricing.packages.buffet.tagline">Für Profis und Content Creator</span>
+                        </div>
+                        <div class="title-container">
+                            <h3 class="font-heading text-2xl font-bold text-sage dark:text-white"
+                                data-i18n="pricing.packages.buffet.name">Flavor Flatrate</h3>
+                        </div>
+                        <div class="price-container">
                             <span class="text-4xl font-extrabold text-sage dark:text-white"
                                 data-i18n="pricing.packages.buffet.price">Individuell</span>
                         </div>
-                        <p class="text-sage/70 dark:text-white/60 text-sm mb-6 pb-6 border-b border-sage/10 italic"
-                            data-i18n="pricing.packages.buffet.focus">Du lieferst den Content, wir liefern die Magie.
-                        </p>
+                        <div class="focus-container">
+                            <p class="text-sage/70 dark:text-white/60 text-sm italic"
+                                data-i18n="pricing.packages.buffet.focus">Du lieferst den Content, wir liefern die
+                                Magie.</p>
+                        </div>
                     </div>
+                    <div class="border-t border-sage/10 my-6"></div>
                     <ul class="space-y-3 mb-10 flex-grow">
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.buffet.feature1">30+ Bilder pro Monat</span>
+                                data-i18n="pricing.packages.buffet.feature1">Individual PRO Plan</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.buffet.feature2">Einheitliche Ästhetik für dein gesamtes
-                                Buch/Brand</span>
+                                data-i18n="pricing.packages.buffet.feature2">Priority delivery</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.buffet.feature3">Social Media Formate inkl.</span>
+                                data-i18n="pricing.packages.buffet.feature3">Professional &amp; Custom ambiance
+                                setting</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.buffet.feature4">Digitales Food-Styling</span>
+                                data-i18n="pricing.packages.buffet.feature4">Digital food enhancement</span>
                         </li>
                         <li class="flex items-center">
-                            <span class="material-icons text-terracotta mr-3 text-lg">check_circle</span>
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
                             <span class="text-sage/80 dark:text-white/80 text-sm"
-                                data-i18n="pricing.packages.buffet.feature5">Priorisierter Support</span>
+                                data-i18n="pricing.packages.buffet.feature5">Unlimited usage rights</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-sage/80 dark:text-white/80 text-sm"
+                                data-i18n="pricing.packages.buffet.feature6">Exclusive &amp; custom "Signature Look" for
+                                your brand</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-terracotta mr-3 text-lg shrink-0">check_circle</span>
+                            <span class="text-sage/80 dark:text-white/80 text-sm"
+                                data-i18n="pricing.packages.buffet.feature7">Personal &amp; Priority Support</span>
                         </li>
                     </ul>
                     <a href="#contact"
-                        class="w-full py-4 px-6 rounded-xl border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-bold text-center transition-all duration-300"
+                        class="w-full py-4 px-6 rounded-xl border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-bold text-center transition-all duration-300 mt-auto"
                         data-i18n="pricing.packages.buffet.cta">Projekt anfragen</a>
                 </div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const cards = document.querySelectorAll('.pricing-card');
+                        const pricingGrid = document.querySelector('.pricing-grid-fixed');
+
+                        if (!pricingGrid || cards.length === 0) return;
+
+                        function clearActive() {
+                            cards.forEach((card) => {
+                                card.classList.remove('shadow-2xl', 'shadow-terracotta/20', '-translate-y-2');
+                                card.classList.add('shadow-none', 'translate-y-0');
+                            });
+                        }
+
+                        function setActive(index) {
+                            cards[index].classList.remove('shadow-none', 'translate-y-0');
+                            cards[index].classList.add('shadow-2xl', 'shadow-terracotta/20', '-translate-y-2');
+                        }
+
+                        cards.forEach((card, i) => {
+                            card.addEventListener('mouseenter', () => {
+                                clearActive();
+                                setActive(i);
+                            });
+                        });
+
+                        pricingGrid.addEventListener('mouseleave', () => {
+                            clearActive();
+                            // Food-Upgrade is index 2
+                            setActive(2);
+                        });
+
+                        // Initial state
+                        clearActive();
+                        setActive(2);
+                    });
+                </script>
             </div>
+        </div>
         </div>
     </section>
 
@@ -1009,11 +1154,11 @@
     <section class="py-20 px-6 bg-sage/5 dark:bg-background-dark/70" id="free-upload">
         <div class="max-w-2xl mx-auto">
             <!-- Breadcrumb label -->
-            <div class="flex items-center gap-3 mb-8 justify-center">
-                <span class="material-icons text-terracotta text-2xl">card_giftcard</span>
+            <!-- Box Label (Matching Pricing Style) -->
+            <div class="text-center mb-8">
                 <span
-                    class="inline-block px-4 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs font-bold uppercase tracking-widest border border-dashed border-terracotta/40"
-                    data-i18n="freeUpload.tag">100% Kostenlos</span>
+                    class="inline-block px-6 py-2 bg-terracotta/20 text-terracotta rounded-full text-sm font-bold uppercase tracking-widest border border-terracotta/20 shadow-sm"
+                    data-i18n="freeUpload.tag">100% Gratis</span>
             </div>
             <div class="text-center mb-10">
                 <h2 class="font-heading text-3xl lg:text-4xl font-extrabold mb-4 text-sage dark:text-white"
@@ -1065,10 +1210,17 @@
                                 data-i18n="freeUpload.trust.noCard">Keine Kreditkarte</span></span>
                     </div>
 
+                    <!-- Instruction Note -->
+                    <div class="bg-terracotta/10 border border-terracotta/20 rounded-xl p-4 text-center">
+                        <p class="text-terracotta font-bold text-sm" data-i18n="freeUpload.form.note">
+                            Please add one picture in email as attachment for the test
+                        </p>
+                    </div>
+
                     <button type="submit"
-                        class="w-full border-2 border-dashed border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 flex justify-center items-center gap-2 uppercase tracking-widest text-sm">
-                        <span class="material-icons">card_giftcard</span>
-                        <span data-i18n="freeUpload.form.submit">Kostenloses Bild anfordern</span>
+                        class="w-full border-2 border-dashed border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 flex justify-center items-center gap-2 uppercase tracking-widest text-sm shadow-sm hover:shadow-md">
+                        <span class="material-icons">send</span>
+                        <span data-i18n="freeUpload.form.submit">Send picture for free food upgrade</span>
                     </button>
                 </div>
             </form>
@@ -1105,10 +1257,7 @@
 
             <div
                 class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 bg-background-light dark:bg-sage/5 rounded-3xl p-8 lg:p-12 border border-sage/10 shadow-2xl overflow-hidden relative">
-                <!-- Background decoration -->
-                <div class="absolute -top-24 -right-24 p-10 opacity-[0.03] dark:opacity-5 pointer-events-none">
-                    <span class="material-icons text-[300px] text-sage dark:text-white">business_center</span>
-                </div>
+
 
                 <!-- Left: info column -->
                 <div class="relative z-10">
@@ -1134,12 +1283,16 @@
                             <p class="text-xs font-bold uppercase tracking-widest text-sage/50 dark:text-white/40 mb-3"
                                 data-i18n="contact.info.packagesLabel">Verfügbare Pakete</p>
                             <div class="flex items-center gap-3 text-sm text-sage/70 dark:text-white/60">
+                                <span class="material-icons text-terracotta text-base">card_giftcard</span>
+                                <span data-i18n="contact.info.p0">Chef's Greeting — 0€</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-sage/70 dark:text-white/60">
                                 <span class="material-icons text-terracotta text-base">restaurant_menu</span>
-                                <span data-i18n="contact.info.p1">Digitales Tasting — 45,- €</span>
+                                <span data-i18n="contact.info.p1">Digitales Tasting — 49,- €</span>
                             </div>
                             <div class="flex items-center gap-3 text-sm text-sage/70 dark:text-white/60">
                                 <span class="material-icons text-terracotta text-base">star</span>
-                                <span data-i18n="contact.info.p2">Menu-Upgrade — 150,- €</span>
+                                <span data-i18n="contact.info.p2">Menu-Upgrade — 199,- €</span>
                             </div>
                             <div class="flex items-center gap-3 text-sm text-sage/70 dark:text-white/60">
                                 <span class="material-icons text-terracotta text-base">all_inclusive</span>
@@ -1184,48 +1337,7 @@
                                     placeholder="you@restaurant.com"
                                     data-i18n-placeholder="contact.form.emailPlaceholder" required />
                             </div>
-                            <div>
-                                <label
-                                    class="block text-sm font-bold uppercase tracking-widest text-sage/80 dark:text-white/80 mb-4"
-                                    data-i18n="contact.form.style.label">Desired Style (Optional)</label>
-                                <div class="grid grid-cols-2 gap-4">
-                                    <label class="flex items-center space-x-3 cursor-pointer group">
-                                        <input type="radio" name="contact-style" value="luxury"
-                                            class="w-5 h-5 rounded-full border-sage/20 text-terracotta focus:ring-terracotta bg-background-light dark:bg-sage/10 transition-all" />
-                                        <span
-                                            class="text-sage/80 dark:text-white/80 group-hover:text-terracotta transition-colors"
-                                            data-i18n="contact.form.style.luxury">Luxury</span>
-                                    </label>
-                                    <label class="flex items-center space-x-3 cursor-pointer group">
-                                        <input type="radio" name="contact-style" value="fastfood"
-                                            class="w-5 h-5 rounded-full border-sage/20 text-terracotta focus:ring-terracotta bg-background-light dark:bg-sage/10 transition-all" />
-                                        <span
-                                            class="text-sage/80 dark:text-white/80 group-hover:text-terracotta transition-colors"
-                                            data-i18n="contact.form.style.fastfood">Fast Food</span>
-                                    </label>
-                                    <label class="flex items-center space-x-3 cursor-pointer group">
-                                        <input type="radio" name="contact-style" value="authentic"
-                                            class="w-5 h-5 rounded-full border-sage/20 text-terracotta focus:ring-terracotta bg-background-light dark:bg-sage/10 transition-all" />
-                                        <span
-                                            class="text-sage/80 dark:text-white/80 group-hover:text-terracotta transition-colors"
-                                            data-i18n="contact.form.style.authentic">Authentic</span>
-                                    </label>
-                                    <label class="flex items-center space-x-3 cursor-pointer group">
-                                        <input type="radio" name="contact-style" value="own"
-                                            class="w-5 h-5 rounded-full border-sage/20 text-terracotta focus:ring-terracotta bg-background-light dark:bg-sage/10 transition-all" />
-                                        <span
-                                            class="text-sage/80 dark:text-white/80 group-hover:text-terracotta transition-colors"
-                                            data-i18n="contact.form.style.own">My Own Restaurant</span>
-                                    </label>
-                                    <label class="flex items-center space-x-3 cursor-pointer group col-span-2">
-                                        <input type="radio" name="contact-style" value="plain"
-                                            class="w-5 h-5 rounded-full border-sage/20 text-terracotta focus:ring-terracotta bg-background-light dark:bg-sage/10 transition-all" />
-                                        <span
-                                            class="text-sage/80 dark:text-white/80 group-hover:text-terracotta transition-colors"
-                                            data-i18n="contact.form.style.plain">Plain</span>
-                                    </label>
-                                </div>
-                            </div>
+
                             <!-- Package selection -->
                             <div>
                                 <label
@@ -1237,22 +1349,14 @@
                                     required>
                                     <option value="" disabled selected data-i18n="contact.form.packagePlaceholder">Paket
                                         wählen …</option>
-                                    <option value="tasting" data-i18n="contact.form.pkg1">Digitales Tasting (45,- €)
+                                    <option value="greeting" data-i18n="contact.form.pkg0">Chef's Greeting (0€)
                                     </option>
-                                    <option value="menu" data-i18n="contact.form.pkg2">Menu-Upgrade (150,- €)</option>
+                                    <option value="tasting" data-i18n="contact.form.pkg1">Digitales Tasting (49,- €)
+                                    </option>
+                                    <option value="menu" data-i18n="contact.form.pkg2">Menu-Upgrade (199,- €)</option>
                                     <option value="flatrate" data-i18n="contact.form.pkg3">Flavor Flatrate (Individuell)
                                     </option>
                                 </select>
-                            </div>
-                            <!-- Billing details -->
-                            <div>
-                                <label
-                                    class="block text-sm font-bold uppercase tracking-widest text-sage/80 dark:text-white/80 mb-2"
-                                    data-i18n="contact.form.billing">Rechnungsdetails</label>
-                                <textarea id="contact-billing"
-                                    class="w-full bg-background-light dark:bg-sage/10 border border-sage/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-terracotta focus:border-transparent transition-all text-sage dark:text-white outline-none resize-none"
-                                    rows="3" placeholder="Firmenname, Adresse, USt-ID (optional)"
-                                    data-i18n-placeholder="contact.form.billingPlaceholder"></textarea>
                             </div>
                             <!-- Project briefing -->
                             <div>

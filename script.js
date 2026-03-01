@@ -30,11 +30,8 @@ function handleContactSubmit() {
     const restaurant = document.getElementById('contact-restaurant').value;
     const email = document.getElementById('contact-email').value;
     const pkg = document.getElementById('contact-package').value;
-    const billing = document.getElementById('contact-billing').value;
     const message = document.getElementById('contact-message').value;
 
-    const styles = document.querySelector('input[name="contact-style"]:checked');
-    const selectedStyle = styles ? styles.nextElementSibling.textContent.trim() : 'Not Specified';
 
     const t = translations[currentLang].mailtoContact;
     const subject = `${t.subject} - ${name}`;
@@ -42,9 +39,7 @@ function handleContactSubmit() {
     bodyText += `${t.bodyName}: ${name}\n`;
     if (restaurant) bodyText += `${t.bodyRestaurant}: ${restaurant}\n`;
     bodyText += `${t.bodyEmail}: ${email}\n`;
-    bodyText += `${t.bodyStyle}: ${selectedStyle}\n`;
     bodyText += `${t.bodyPackage}: ${pkg}\n`;
-    if (billing) bodyText += `${t.bodyBilling}:\n${billing}\n\n`;
     bodyText += `${t.bodyBriefing}:\n${message}\n\n`;
     bodyText += `${t.bodyAction}\n\n`;
     bodyText += `${t.bodyFooter}`;
@@ -289,7 +284,8 @@ const translations = {
                 rustic: "🪵 Rustic",
                 modern: "⬛ Modern",
                 fastfood: "🍔 Fastfood",
-                submit: "Request Free Image"
+                note: "Please add one picture in email as attachment for the test",
+                submit: "Send picture for free food upgrade"
             },
             trust: {
                 privacy: "Your data is secure",
@@ -305,34 +301,26 @@ const translations = {
                 title: "Start Project Inquiry",
                 desc: "Leave your info and we'll create a tailored offer within 24 hours.",
                 packagesLabel: "Available Packages",
-                p1: "Digital Tasting — 45,- €",
-                p2: "Menu Upgrade — 150,- €",
+                p0: "Chef's Greeting — 0 €",
+                p1: "Digital Tasting — 49,- €",
+                p2: "Menu Upgrade — 199,- €",
                 p3: "Flavor Flatrate — Custom"
             },
             form: {
                 name: "Name",
                 namePlaceholder: "Your name",
-                restaurant: "Restaurant / Company",
+                restaurant: "Restaurant / Company (optional)",
                 restaurantPlaceholder: "E.g., Mario's Pizza Inc.",
                 email: "Email",
                 emailPlaceholder: "you@restaurant.com",
                 package: "Package Selection",
                 packagePlaceholder: "Select package ...",
-                pkg1: "Digital Tasting (45,- €)",
-                pkg2: "Menu Upgrade (150,- €)",
+                pkg0: "Chef's Greeting (0€)",
+                pkg1: "Digital Tasting (49,- €)",
+                pkg2: "Menu Upgrade (199,- €)",
                 pkg3: "Flavor Flatrate (Custom)",
-                billing: "Billing Details",
-                billingPlaceholder: "Company name, address, VAT ID (optional)",
                 briefing: "Project Briefing",
                 briefingPlaceholder: "What is the goal of the assignment?",
-                style: {
-                    label: "Desired Style (Optional)",
-                    luxury: "Luxury",
-                    fastfood: "Fast Food",
-                    authentic: "Authentic",
-                    own: "My Own Restaurant",
-                    plain: "Plain"
-                },
                 submit: "Send Inquiry",
                 alert: "Request sent! We will contact you soon."
             }
@@ -445,9 +433,7 @@ const translations = {
             bodyName: "Name",
             bodyRestaurant: "Company",
             bodyEmail: "Email",
-            bodyStyle: "Desired Style",
             bodyPackage: "Package",
-            bodyBilling: "Billing Details",
             bodyBriefing: "Project Briefing",
             bodyAction: "[ACTION REQUIRED]: Please attach your food photos or current menu to this email! This helps us provide an accurate quote.",
             bodyFooter: "--- Sent via Flavor Lens Business Form ---"
@@ -474,7 +460,7 @@ const translations = {
                     desc: "Unlimited use for social media, web & print – for life."
                 },
                 speed: {
-                    title: "No 72h Wait Time",
+                    title: "No Long Wait Time",
                     desc: "Results often available overnight."
                 },
                 booking: {
@@ -485,45 +471,56 @@ const translations = {
             packages: {
                 starter: {
                     name: "Chef's Greeting",
-                    tagline: "100% Free",
+                    tagline: "Start your journey",
+                    badge: "100% Free",
                     focus: "Convince yourself without obligation. We enhance one photo of your choice in one of our 3 standard ambiance settings.",
-                    feature1: "1 professional enhancement",
-                    feature2: "Limited ambiance setting",
-                    feature3: "Ideal for testing the quality",
-                    feature4: "No credit card required",
+                    feature1: "1x PRO image",
+                    feature2: "Up to 24 hours",
+                    feature3: "Limited ambiance setting",
+                    feature4: "Testing potential outcomes",
+                    feature5: "No credit card required",
                     price: "Free",
                     cta: "Try for free now"
                 },
                 appetizer: {
                     name: "Digital Tasting",
-                    tagline: "The Perfect Start",
+                    tagline: "The perfect start",
+                    badge: "Best Start",
                     focus: "Ideal to instantly elevate your 3 most important bestsellers (e.g. on Deliveroo or Wolt).",
-                    feature1: "3 high-end enhancements",
-                    feature2: "Incl. digital food styling",
-                    feature3: "Delivery within 24 hours",
-                    price: "45,- €",
+                    feature1: "3x PRO images",
+                    feature2: "24–48 hours",
+                    feature3: "Professional ambiance setting",
+                    feature4: "Digital food enhancement",
+                    feature5: "Unlimited usage rights",
+                    price: "49,- €",
                     cta: "Start now"
                 },
                 main: {
-                    name: "Menu Upgrade",
+                    name: "Food Upgrade",
                     tagline: "Our Recommendation",
+                    badge: "Top Deal",
                     focus: "The all-in-one package for your entire assortment or new seasonal menu. A professional look for every dish.",
-                    feature1: "12 pro images (only approx. 12 € per shot!)",
-                    feature2: "You save over 500 € vs. traditional shootings.",
-                    feature3: "Exclusive \"Signature Look\" for your brand",
-                    feature4: "Your chosen ambiance setting",
-                    feature5: "Digital food styling",
-                    feature6: "Unlimited usage rights",
-                    price: "150,- €",
+                    feature1: "12x PRO images",
+                    feature2: "Express delivery (24 hours)",
+                    feature3: "Professional ambiance setting",
+                    feature4: "Digital food enhancement",
+                    feature5: "Unlimited usage rights",
+                    feature6: "Exclusive & custom \"Signature Look\" for your brand",
+                    price: "199,- €",
                     cta: "Most Popular"
                 },
                 buffet: {
                     name: "Flavor Flatrate",
-                    tagline: "For Pros & Authors",
+                    tagline: "For professionals and content creators",
+                    badge: "Pro Choice",
                     focus: "You deliver the content, we deliver the magic. Perfect for cookbooks, franchise chains or daily social media presence.",
-                    feature1: "30+ images per month",
-                    feature2: "Consistent aesthetics for your entire book/brand",
-                    feature3: "Personal support & priority check",
+                    feature1: "Individual PRO Plan",
+                    feature2: "Priority delivery",
+                    feature3: "Professional & Custom ambiance setting",
+                    feature4: "Digital food enhancement",
+                    feature5: "Unlimited usage rights",
+                    feature6: "Exclusive & custom \"Signature Look\" for your brand",
+                    feature7: "Personal & Priority Support",
                     price: "Individual",
                     cta: "Request Project"
                 }
@@ -703,7 +700,7 @@ const translations = {
             },
             q3: {
                 q: "Fühlen sich Kunden dadurch in die Irre geführt?",
-                a: "Absolut nicht. Sie bekommen genau das, was sie sehen – das echte Essen, nur unter optimalen, appetitlichen Bedingungen präsentiert."
+                a: "Absolut nicht. Sie bekommen genau das, was sie sehen – das echte Essen, nur unter optimalen, appetitlichen Bedingungen."
             },
             q4: {
                 q: "Wie lange dauert das?",
@@ -718,7 +715,7 @@ const translations = {
             or: "oder — für echte Projekte"
         },
         freeUpload: {
-            tag: "100% Kostenlos",
+            tag: "100% Gratis",
             title: "Gruß aus der Küche — Gratis testen",
             slogan: "Kein Account nötig. Ergebnis in 24h per Mail.",
             form: {
@@ -729,7 +726,8 @@ const translations = {
                 rustic: "🪵 Rustikal",
                 modern: "⬛ Modern",
                 fastfood: "🍔 Fastfood",
-                submit: "Kostenloses Bild anfordern"
+                note: "Bitte füge deiner E-Mail ein Bild als Anhang für den Test hinzu",
+                submit: "Bild senden für kostenloses Food-Upgrade"
             },
             trust: {
                 privacy: "Deine Daten sind sicher",
@@ -745,34 +743,27 @@ const translations = {
                 title: "Projekt-Anfrage starten",
                 desc: "Hinterlasse deine Infos und wir erstellen dir innerhalb von 24h ein maßgeschneidertes Angebot.",
                 packagesLabel: "Verfügbare Pakete",
-                p1: "Digitales Tasting — 45,- €",
-                p2: "Menu-Upgrade — 150,- €",
+                p0: "Chef's Greeting — 0 €",
+                p1: "Digitales Tasting — 49,- €",
+                p2: "Menu-Upgrade — 199,- €",
                 p3: "Flavor Flatrate — Individuell"
             },
             form: {
                 name: "Name",
                 namePlaceholder: "Dein Name",
-                restaurant: "Restaurant / Firma",
+                restaurant: "Restaurant / Firma (optional)",
                 restaurantPlaceholder: "z.B. Mario's Pizza GmbH",
                 email: "E-Mail",
                 emailPlaceholder: "ihre@restaurant.com",
                 package: "Paketauswahl",
                 packagePlaceholder: "Paket wählen …",
-                pkg1: "Digitales Tasting (45,- €)",
-                pkg2: "Menu-Upgrade (150,- €)",
+                pkg0: "Chef's Greeting (0€)",
+                pkg1: "Digitales Tasting (49,- €)",
+                pkg2: "Menu-Upgrade (199,- €)",
                 pkg3: "Flavor Flatrate (Individuell)",
-                billing: "Rechnungsdetails",
-                billingPlaceholder: "Firmenname, Adresse, USt-ID (optional)",
                 briefing: "Projektbriefing",
                 briefingPlaceholder: "Was ist das Ziel des Auftrags?",
-                style: {
-                    label: "Gewünschter Stil (Optional)",
-                    luxury: "Luxury",
-                    fastfood: "Fast Food",
-                    authentic: "Authentisch",
-                    own: "Eigenes Restaurant",
-                    plain: "Schlicht (Plain)"
-                },
+
                 submit: "Anfrage Senden",
                 alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren."
             }
@@ -799,7 +790,7 @@ const translations = {
                     desc: "Unbegrenzte Nutzung für Social Media, Web & Print – lebenslang."
                 },
                 speed: {
-                    title: "Keine 72h Wartezeit",
+                    title: "Keine langen Wartezeiten",
                     desc: "Ergebnisse oft schon über Nacht verfügbar."
                 },
                 booking: {
@@ -810,48 +801,56 @@ const translations = {
             packages: {
                 starter: {
                     name: "Gruß aus der Küche",
-                    tagline: "100% Kostenlos",
+                    tagline: "Unverbindlich testen",
+                    badge: "100% Gratis",
                     focus: "Überzeuge dich unverbindlich von unserer Qualität. Wir veredeln ein Foto deiner Wahl in einem unserer 3 Standard-Ambiente-Settings.",
-                    feature1: "1 Profi-Veredelung",
-                    feature2: "Limitiertes Ambiente-Setting",
-                    feature3: "Ideal zum Testen der Qualität",
-                    feature4: "Keine Kreditkarte erforderlich",
+                    feature1: "1x PRO-Bild",
+                    feature2: "Bis zu 24 Stunden",
+                    feature3: "Limitiertes Ambiente-Setting",
+                    feature4: "Ergebnisse testen",
+                    feature5: "Keine Kreditkarte erforderlich",
                     price: "Kostenlos",
                     cta: "Jetzt kostenlos testen"
                 },
                 appetizer: {
                     name: "Digitales Tasting",
                     tagline: "Der perfekte Start",
+                    badge: "Bester Start",
                     focus: "Ideal, um deine 3 wichtigsten Bestseller (z.B. auf Lieferando oder Wolt) sofort aufzuwerten.",
-                    feature1: "3 High-End Veredelungen",
-                    feature3: "Express-Lieferung (24 Stunden)",
-                    feature4: "Ihr gewähltes Ambiente-Setting",
+                    feature1: "3x PRO-Bilder",
+                    feature2: "24–48 Stunden",
+                    feature3: "Professionelles Ambiente-Setting",
+                    feature4: "Digitales Food-Enhancement",
                     feature5: "Unbegrenzte Nutzungsrechte",
-                    price: "45,- €",
+                    price: "49,- €",
                     cta: "Direkt durchstarten"
                 },
                 main: {
-                    name: "Menu-Upgrade",
+                    name: "Food-Upgrade",
                     tagline: "Unsere Empfehlung",
+                    badge: "Top Deal",
                     focus: "Das Rundum-Sorglos-Paket für dein gesamtes Sortiment oder die neue Saisonkarte. Professioneller Look für jedes Gericht.",
-                    feature1: "12 Profi-Bilder (nur ca. 12 € pro Motiv!)",
-                    feature2: "Du sparst über 500 € gegenüber klassischen Shootings.",
-                    feature3: "Exklusiver \"Signature Look\" für deine Marke",
-                    feature4: "Ihr gewähltes Ambiente-Setting",
-                    feature5: "Digitales Food-Styling",
-                    feature6: "Unbegrenzte Nutzungsrechte",
-                    price: "150,- €",
+                    feature1: "12x PRO-Bilder",
+                    feature2: "Express-Lieferung (24 Stunden)",
+                    feature3: "Professionelles Ambiente-Setting",
+                    feature4: "Digitales Food-Enhancement",
+                    feature5: "Unbegrenzte Nutzungsrechte",
+                    feature6: "Exklusiver & individueller \"Signature Look\" für deine Marke",
+                    price: "199,- €",
                     cta: "Meistgewählt"
                 },
                 buffet: {
                     name: "Flavor Flatrate",
-                    tagline: "Für Profis, Autoren & Content Creators",
+                    tagline: "Für Profis und Content Creator",
+                    badge: "Pro Wahl",
                     focus: "Du lieferst den Content, wir liefern die Magie. Perfekt für Kochbücher, Franchise-Ketten oder tägliche Social Media Präsenz.",
-                    feature1: "30+ Bilder pro Monat",
-                    feature2: "Einheitliche Ästhetik für dein gesamtes Buch/Brand",
-                    feature3: "Social Media Formate inkl.",
-                    feature4: "Digitales Food-Styling",
-                    feature5: "Priorisierter Support",
+                    feature1: "Individueller PRO-Plan",
+                    feature2: "Prioritäts-Lieferung",
+                    feature3: "Professionelles & individuelles Ambiente-Setting",
+                    feature4: "Digitales Food-Enhancement",
+                    feature5: "Unbegrenzte Nutzungsrechte",
+                    feature6: "Exklusiver & individueller \"Signature Look\" für deine Marke",
+                    feature7: "Persönlicher & priorisierter Support",
                     price: "Individuell",
                     cta: "Projekt anfragen"
                 }
@@ -965,9 +964,7 @@ const translations = {
             bodyName: "Name",
             bodyRestaurant: "Firma",
             bodyEmail: "E-Mail",
-            bodyStyle: "Gewünschter Stil",
             bodyPackage: "Paket",
-            bodyBilling: "Rechnungsdetails",
             bodyBriefing: "Projektbriefing",
             bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihre Food-Fotos oder Ihr aktuelles Menü an diese E-Mail an! Dies hilft uns, ein genaues Angebot zu erstellen.",
             bodyFooter: "--- Gesendet über das Flavor Lens Business Formular ---"
@@ -1003,10 +1000,34 @@ function updateContent() {
         }
     });
 
-    // Update Language Toggles Text
-    const toggleHTML = currentLang === 'en' ? 'DE<span class="ml-1">🇩🇪</span>' : 'EN<span class="ml-1">🇬🇧</span>';
-    document.getElementById('lang-toggle-desktop').innerHTML = toggleHTML;
-    document.getElementById('lang-toggle-mobile').innerHTML = toggleHTML;
+    // Update Language Toggles (Text and Flag SVGs)
+    const nextLang = currentLang === 'en' ? 'de' : 'en';
+    const langText = nextLang.toUpperCase();
+
+    // Flags as SVGs for maximum compatibility
+    const deFlag = `
+        <svg class="h-4 w-6 rounded-sm shadow-sm" viewBox="0 0 5 3">
+            <rect width="5" height="3" y="0" fill="#000"/>
+            <rect width="5" height="2" y="1" fill="#D00"/>
+            <rect width="5" height="1" y="2" fill="#FFCE00"/>
+        </svg>
+    `;
+    const enFlag = `
+        <svg class="h-4 w-6 rounded-sm shadow-sm" viewBox="0 0 60 30">
+            <rect width="60" height="30" fill="#012169"/>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+            <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+        </svg>
+    `;
+
+    const flagHTML = nextLang === 'de' ? deFlag : enFlag;
+
+    document.getElementById('lang-text-desktop').textContent = langText;
+    document.getElementById('lang-flag-desktop').innerHTML = flagHTML;
+    document.getElementById('lang-text-mobile').textContent = langText;
+    document.getElementById('lang-flag-mobile').innerHTML = flagHTML;
 
     // Update Cookie Banner buttons explicitly (some are handled by data-i18n, but accept is tricky if not marked)
     const cookieT = translations[currentLang].cookies;
