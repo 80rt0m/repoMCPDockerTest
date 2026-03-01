@@ -33,15 +33,20 @@ function handleContactSubmit() {
     const billing = document.getElementById('contact-billing').value;
     const message = document.getElementById('contact-message').value;
 
+    const styles = document.querySelector('input[name="contact-style"]:checked');
+    const selectedStyle = styles ? styles.nextElementSibling.textContent.trim() : 'Not Specified';
+
     const t = translations[currentLang].mailtoContact;
     const subject = `${t.subject} - ${name}`;
     let bodyText = `${t.bodyHeader}\n\n`;
     bodyText += `${t.bodyName}: ${name}\n`;
     if (restaurant) bodyText += `${t.bodyRestaurant}: ${restaurant}\n`;
     bodyText += `${t.bodyEmail}: ${email}\n`;
+    bodyText += `${t.bodyStyle}: ${selectedStyle}\n`;
     bodyText += `${t.bodyPackage}: ${pkg}\n`;
     if (billing) bodyText += `${t.bodyBilling}:\n${billing}\n\n`;
     bodyText += `${t.bodyBriefing}:\n${message}\n\n`;
+    bodyText += `${t.bodyAction}\n\n`;
     bodyText += `${t.bodyFooter}`;
 
     const mailtoUrl = `mailto:info.flavorlens@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
@@ -310,7 +315,7 @@ const translations = {
                 restaurant: "Restaurant / Company",
                 restaurantPlaceholder: "E.g., Mario's Pizza Inc.",
                 email: "Email",
-                emailPlaceholder: "you@company.com",
+                emailPlaceholder: "you@restaurant.com",
                 package: "Package Selection",
                 packagePlaceholder: "Select package ...",
                 pkg1: "Digital Tasting (45,- €)",
@@ -320,7 +325,16 @@ const translations = {
                 billingPlaceholder: "Company name, address, VAT ID (optional)",
                 briefing: "Project Briefing",
                 briefingPlaceholder: "What is the goal of the assignment?",
-                submit: "Send Inquiry"
+                style: {
+                    label: "Desired Style (Optional)",
+                    luxury: "Luxury",
+                    fastfood: "Fast Food",
+                    authentic: "Authentic",
+                    own: "My Own Restaurant",
+                    plain: "Plain"
+                },
+                submit: "Send Inquiry",
+                alert: "Request sent! We will contact you soon."
             }
         },
         footer: {
@@ -431,9 +445,11 @@ const translations = {
             bodyName: "Name",
             bodyRestaurant: "Company",
             bodyEmail: "Email",
+            bodyStyle: "Desired Style",
             bodyPackage: "Package",
             bodyBilling: "Billing Details",
             bodyBriefing: "Project Briefing",
+            bodyAction: "[ACTION REQUIRED]: Please attach your food photos or current menu to this email! This helps us provide an accurate quote.",
             bodyFooter: "--- Sent via Flavor Lens Business Form ---"
         },
         pricing: {
@@ -739,7 +755,7 @@ const translations = {
                 restaurant: "Restaurant / Firma",
                 restaurantPlaceholder: "z.B. Mario's Pizza GmbH",
                 email: "E-Mail",
-                emailPlaceholder: "you@firma.de",
+                emailPlaceholder: "ihre@restaurant.com",
                 package: "Paketauswahl",
                 packagePlaceholder: "Paket wählen …",
                 pkg1: "Digitales Tasting (45,- €)",
@@ -749,7 +765,16 @@ const translations = {
                 billingPlaceholder: "Firmenname, Adresse, USt-ID (optional)",
                 briefing: "Projektbriefing",
                 briefingPlaceholder: "Was ist das Ziel des Auftrags?",
-                submit: "Anfrage senden"
+                style: {
+                    label: "Gewünschter Stil (Optional)",
+                    luxury: "Luxury",
+                    fastfood: "Fast Food",
+                    authentic: "Authentisch",
+                    own: "Eigenes Restaurant",
+                    plain: "Schlicht (Plain)"
+                },
+                submit: "Anfrage Senden",
+                alert: "Anfrage gesendet! Wir werden Sie in Kürze kontaktieren."
             }
         },
         pricing: {
@@ -926,25 +951,27 @@ const translations = {
                 <hr class="my-6 border-sage/10">
                 <p><b>Verbraucherstreitbeilegung</b><br>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
                 `
+        },
+        mailtoFree: {
+            subject: "Kostenlose Testanfrage - Flavor Lens",
+            bodyHeader: "Neue Anfrage für Gratis-Test",
+            bodyEmail: "E-Mail",
+            bodyAmbiance: "Gewähltes Ambiente",
+            bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihr Food-Foto an diese E-Mail an, damit wir es veredeln können!"
+        },
+        mailtoContact: {
+            subject: "Business-Anfrage - Flavor Lens",
+            bodyHeader: "Neue Projektanfrage",
+            bodyName: "Name",
+            bodyRestaurant: "Firma",
+            bodyEmail: "E-Mail",
+            bodyStyle: "Gewünschter Stil",
+            bodyPackage: "Paket",
+            bodyBilling: "Rechnungsdetails",
+            bodyBriefing: "Projektbriefing",
+            bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihre Food-Fotos oder Ihr aktuelles Menü an diese E-Mail an! Dies hilft uns, ein genaues Angebot zu erstellen.",
+            bodyFooter: "--- Gesendet über das Flavor Lens Business Formular ---"
         }
-    },
-    mailtoFree: {
-        subject: "Kostenlose Testanfrage - Flavor Lens",
-        bodyHeader: "Neue Anfrage für Gratis-Test",
-        bodyEmail: "E-Mail",
-        bodyAmbiance: "Gewähltes Ambiente",
-        bodyAction: "[AKTION ERFORDERLICH]: Bitte hängen Sie Ihr Food-Foto an diese E-Mail an, damit wir es veredeln können!"
-    },
-    mailtoContact: {
-        subject: "Business-Anfrage - Flavor Lens",
-        bodyHeader: "Neue Projektanfrage",
-        bodyName: "Name",
-        bodyRestaurant: "Firma",
-        bodyEmail: "E-Mail",
-        bodyPackage: "Paket",
-        bodyBilling: "Rechnungsdetails",
-        bodyBriefing: "Projektbriefing",
-        bodyFooter: "--- Gesendet über das Flavor Lens Business Formular ---"
     }
 }
     ;
