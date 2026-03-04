@@ -533,7 +533,7 @@ const translations = {
             gallery: "Galerie",
             transformation: "Transformation",
             excellence: "Exzellenz",
-            cta: "Loslegen"
+            cta: "Start"
         },
         hero: {
             tag: "Nachhaltige Technologie",
