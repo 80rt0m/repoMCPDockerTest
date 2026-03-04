@@ -102,7 +102,7 @@ const translations = {
             description: "The high-end lens for organic integrity. Elevate your culinary storytelling with technology that honors the natural textures and colors of every harvest.",
             cta: {
                 pricing: "View Pricing",
-                enhance: "Enhance Your Menu",
+                enhance: "Enhance for Free",
                 showcase: "View Showcase"
             },
             slider: {
@@ -274,7 +274,7 @@ const translations = {
         },
         freeUpload: {
             tag: "100% Free",
-            title: "Chef's Greeting — Test for Free",
+            title: "Chef's Greeting <br> Test for Free",
             slogan: "No account needed. Results in 24h via email.",
             form: {
                 email: "Email Address",
@@ -296,7 +296,7 @@ const translations = {
         contact: {
             tag: "Business Inquiry",
             title: "Ready for Better Results?",
-            desc: "Select your package, leave your details — we'll get back to you within 24h.",
+            desc: "Select your package and leave your details <br> We'll get back to you within 24h!",
             info: {
                 title: "Start Project Inquiry",
                 desc: "Leave your info and we'll create a tailored offer within 24 hours.",
@@ -440,7 +440,7 @@ const translations = {
         },
         pricing: {
             tag: "Pricing",
-            title: "Professional Results Without the Photographer's Fee.",
+            title: "Professional Results Without the Photographer's Fee",
             benefitsTitle: "The Advantages in Detail",
             benefits: {
                 travel: {
@@ -544,7 +544,7 @@ const translations = {
             description: "Das High-End-Objektiv für organische Integrität. Erhöhen Sie Ihr kulinarisches Storytelling mit Technologie, die die natürlichen Texturen und Farben jeder Ernte würdigt.",
             cta: {
                 pricing: "Preise ansehen",
-                enhance: "Speisekarte aufwerten",
+                enhance: "Kostenlos testen",
                 showcase: "Galerie ansehen"
             },
             slider: {
@@ -716,7 +716,7 @@ const translations = {
         },
         freeUpload: {
             tag: "100% Gratis",
-            title: "Gruß aus der Küche — Gratis testen",
+            title: "Gruß aus der Küche <br> Kostenlos testen",
             slogan: "Kein Account nötig. Ergebnis in 24h per Mail.",
             form: {
                 email: "E-Mail-Adresse",
@@ -738,7 +738,7 @@ const translations = {
         contact: {
             tag: "Business-Anfrage",
             title: "Bereit für bessere Ergebnisse?",
-            desc: "Wähle dein Paket, hinterlasse deine Details — wir melden uns innerhalb von 24h.",
+            desc: "Wähle dein Paket, hinterlasse deine Details <br> Wir melden uns innerhalb von 24h!",
             info: {
                 title: "Projekt-Anfrage starten",
                 desc: "Hinterlasse deine Infos und wir erstellen dir innerhalb von 24h ein maßgeschneidertes Angebot.",
@@ -770,7 +770,7 @@ const translations = {
         },
         pricing: {
             tag: "Preise",
-            title: "Professionelle Ergebnisse ohne Fotografen-Honorar.",
+            title: "Professionelle Ergebnisse ohne Fotografen-Honorar",
             benefitsTitle: "Die Vorteile im Detail",
             benefits: {
                 travel: {
