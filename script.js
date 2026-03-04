@@ -303,7 +303,7 @@ const translations = {
                 packagesLabel: "Available Packages",
                 p0: "Chef's Greeting — 0 €",
                 p1: "Digital Tasting — 49,- €",
-                p2: "Menu Upgrade — 199,- €",
+                p2: "Menu Upgrade — 189,- €",
                 p3: "Flavor Flatrate — Custom"
             },
             form: {
@@ -317,7 +317,7 @@ const translations = {
                 packagePlaceholder: "Select package ...",
                 pkg0: "Chef's Greeting (0€)",
                 pkg1: "Digital Tasting (49,- €)",
-                pkg2: "Menu Upgrade (199,- €)",
+                pkg2: "Menu Upgrade (189,- €)",
                 pkg3: "Flavor Flatrate (Custom)",
                 briefing: "Project Briefing",
                 briefingPlaceholder: "What is the goal of the assignment?",
@@ -506,7 +506,7 @@ const translations = {
                     feature4: "Digital food enhancement",
                     feature5: "Unlimited usage rights",
                     feature6: "Exclusive & custom \"Signature Look\" for your brand",
-                    price: "199,- €",
+                    price: "189,- €",
                     cta: "Most Popular"
                 },
                 buffet: {
@@ -745,7 +745,7 @@ const translations = {
                 packagesLabel: "Verfügbare Pakete",
                 p0: "Chef's Greeting — 0 €",
                 p1: "Digitales Tasting — 49,- €",
-                p2: "Menu-Upgrade — 199,- €",
+                p2: "Menu-Upgrade — 189,- €",
                 p3: "Flavor Flatrate — Individuell"
             },
             form: {
@@ -759,7 +759,7 @@ const translations = {
                 packagePlaceholder: "Paket wählen …",
                 pkg0: "Chef's Greeting (0€)",
                 pkg1: "Digitales Tasting (49,- €)",
-                pkg2: "Menu-Upgrade (199,- €)",
+                pkg2: "Menu-Upgrade (189,- €)",
                 pkg3: "Flavor Flatrate (Individuell)",
                 briefing: "Projektbriefing",
                 briefingPlaceholder: "Was ist das Ziel des Auftrags?",
@@ -836,7 +836,7 @@ const translations = {
                     feature4: "Digitales Food-Enhancement",
                     feature5: "Unbegrenzte Nutzungsrechte",
                     feature6: "Exklusiver & individueller \"Signature Look\" für deine Marke",
-                    price: "199,- €",
+                    price: "189,- €",
                     cta: "Meistgewählt"
                 },
                 buffet: {
